@@ -114,6 +114,8 @@
   /* framed dark canvas boxes */
   .frame{border:1px solid var(--bdr-sub);border-radius:var(--radius);overflow:hidden;background:var(--frame);display:grid;place-items:center}
   .frame.accent{border-color:var(--accent-bdr)}
+  .frame.zoomwin{overflow:auto;display:flex;min-width:0;max-height:clamp(380px,60vh,600px)}
+  .frame.zoomwin > *{margin:auto}   /* centre when it fits, start-align + scroll when zoomed past the frame (both axes) */
   .resultCanvas,.thumbCanvas{max-width:100%;max-height:100%;display:block}
 
   /* align: source stage + handles + loupe */
@@ -237,8 +239,8 @@
 
         <div style="display:flex;gap:26px;flex:1;align-items:stretch;justify-content:center">
           <!-- SOURCE -->
-          <div style="flex:0 0 360px;display:flex;flex-direction:column">
-            <div class="frame" style="flex:1;min-height:410px">
+          <div style="flex:0 0 360px;min-width:0;display:flex;flex-direction:column">
+            <div class="frame zoomwin" id="srcFrame" style="flex:1;min-height:410px">
               <div class="stage" id="stage">
                 <canvas id="src"></canvas>
                 <canvas id="srcgrid" class="srcgrid"></canvas>
@@ -250,8 +252,8 @@
             </div>
           </div>
           <!-- RESULT PREVIEW -->
-          <div style="flex:0 0 230px;display:flex;flex-direction:column">
-            <div class="frame accent" style="flex:1;min-height:410px;padding:14px">
+          <div style="flex:0 0 230px;min-width:0;display:flex;flex-direction:column">
+            <div class="frame accent zoomwin" id="prevFrame" style="flex:1;min-height:410px;padding:14px">
               <canvas id="prevCanvas" class="resultCanvas"></canvas>
             </div>
           </div>
@@ -377,6 +379,7 @@ const OUT_H = 900;                         // export height in px (width auto fr
 /* ---- app state ---- */
 let step = 1, reached = 1, mode = 'spine';
 let img = null, srcData = null, scale = 1; // scale = display px per source px in the align stage
+let zoom = 1, resultZoom = 1;              // pinch/trackpad zoom on the two Align windows
 const pts = [[0,0],[0,0],[0,0],[0,0]];     // source-pixel corners, TL TR BR BL
 let sel = 0, gridOn = true;
 let showBefore = false, autoLevels = false;
@@ -453,6 +456,7 @@ function blitResults(){
     c.width = master.width; c.height = master.height;
     c.getContext('2d').drawImage(master, 0, 0);
   });
+  applyResultZoom();                          // keep the flattened window at its current zoom
 }
 
 /* ======================= COLOUR OPS (ported) ============================ */
@@ -537,15 +541,15 @@ function autoStretch(d){
 }
 
 /* ======================= SOURCE STAGE + HANDLES ========================= */
-function fitSource(){                          // scale that fits the source into the align frame
-  const maxW=360, maxH=430;
+function fitSource(){                          // scale that fits the source into the align frame at 1x
+  const maxW=344, maxH=414;                   // slack under the frame so 1x shows no scrollbar
   return Math.min(maxW/img.width, maxH/img.height, 1);
 }
 function redrawSource(){
-  const sc=$('src'); scale = fitSource();
+  const sc=$('src'); scale = fitSource()*zoom;
   sc.width = Math.round(img.width*scale); sc.height = Math.round(img.height*scale);
   sc.getContext('2d').drawImage(img, 0, 0, sc.width, sc.height);
-  placeHandles();
+  placeHandles(); drawSourceGrid();
 }
 function placeHandles(){
   document.querySelectorAll('.handle').forEach((h,k)=>{
@@ -771,6 +775,65 @@ function setMode(m){
   updateSlugOut(); updateExport();
 }
 document.querySelectorAll('#modeSeg span').forEach(el=>{ el.onclick=()=>setMode(el.dataset.seg); });
+
+/* ================== PINCH / TRACKPAD ZOOM (Align windows) ================
+   ctrl+wheel == a macOS trackpad pinch; plain two-finger scroll pans the
+   frame natively (overflow:auto). Safari fires gesture* events instead.     */
+const clampZoom = z => Math.max(1, Math.min(14, z));
+
+// SOURCE window: re-rasterise at the new scale so handles + grid stay crisp,
+// then scroll so the point under the cursor stays put.
+(function(){
+  const el = $('srcFrame'); if(!el) return;
+  el.addEventListener('wheel', e => {
+    if(!img || !e.ctrlKey) return;            // no ctrl => let it pan natively
+    e.preventDefault();
+    const r = $('src').getBoundingClientRect();
+    const sx = (e.clientX - r.left)/scale, sy = (e.clientY - r.top)/scale;
+    zoom = clampZoom(zoom * Math.exp(-e.deltaY * 0.01));
+    redrawSource();
+    const fb = el.getBoundingClientRect();
+    el.scrollLeft = sx*scale - (e.clientX - fb.left);
+    el.scrollTop  = sy*scale - (e.clientY - fb.top);
+  }, {passive:false});
+  let gz = 1;
+  el.addEventListener('gesturestart',  e => { e.preventDefault(); gz = zoom; });
+  el.addEventListener('gesturechange', e => { if(!img) return; e.preventDefault(); zoom = clampZoom(gz*e.scale); redrawSource(); });
+  el.addEventListener('gestureend',    e => e.preventDefault());
+  el.addEventListener('dblclick',      e => { if(!img || e.target.closest('.handle')) return; zoom = 1; redrawSource(); el.scrollTo(0,0); });
+})();
+
+// RESULT (flattened) window: the render is a static bitmap, so just CSS-scale it.
+function applyResultZoom(){
+  const c = $('prevCanvas'), f = $('prevFrame');
+  if(!c || !f) return;
+  if(resultZoom <= 1 || !c.width){ c.style.cssText = ''; return; }   // 1x => CSS fit
+  const pad = 14, fw = f.clientWidth - pad*2, fh = f.clientHeight - pad*2, asp = c.width/c.height;
+  let bw = Math.min(fw, fh*asp);                                     // fitted base width
+  c.style.maxWidth = 'none'; c.style.maxHeight = 'none';
+  c.style.width  = (bw*resultZoom)+'px';
+  c.style.height = (bw/asp*resultZoom)+'px';
+}
+(function(){
+  const el = $('prevFrame'); if(!el) return;
+  el.addEventListener('wheel', e => {
+    const c = $('prevCanvas');
+    if(!c.width || !e.ctrlKey) return;        // no ctrl => let it pan natively
+    e.preventDefault();
+    const r = c.getBoundingClientRect();
+    const fx = (e.clientX - r.left)/r.width, fy = (e.clientY - r.top)/r.height;
+    resultZoom = clampZoom(resultZoom * Math.exp(-e.deltaY * 0.01));
+    applyResultZoom();
+    const fb = el.getBoundingClientRect();
+    el.scrollLeft = fx*c.offsetWidth  - (e.clientX - fb.left);
+    el.scrollTop  = fy*c.offsetHeight - (e.clientY - fb.top);
+  }, {passive:false});
+  let gz = 1;
+  el.addEventListener('gesturestart',  e => { e.preventDefault(); gz = resultZoom; });
+  el.addEventListener('gesturechange', e => { e.preventDefault(); resultZoom = clampZoom(gz*e.scale); applyResultZoom(); });
+  el.addEventListener('gestureend',    e => e.preventDefault());
+  el.addEventListener('dblclick',      e => { resultZoom = 1; applyResultZoom(); el.scrollTo(0,0); });
+})();
 
 /* ======================= NAV / STEPPER ================================== */
 function go(n){
