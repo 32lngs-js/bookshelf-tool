@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Book Prep — prototype v3</title>
+<style>
+  :root{
+    --bg:#15161b; --panel:rgba(255,255,255,.035); --panel-2:rgba(255,255,255,.055);
+    --bdr:rgba(255,255,255,.09); --bdr-sub:rgba(255,255,255,.055);
+    --txt:#eceded; --muted:rgba(255,255,255,.46); --faint:rgba(255,255,255,.28);
+    --accent:#3d7bff; --accent-bg:rgba(61,123,255,.12); --ok:#37d07a; --ok-bg:rgba(55,208,122,.09); --radius:12px;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#0c0d10;color:var(--txt);min-height:100vh;display:grid;place-items:center;padding:24px}
+  .app{width:1180px;background:var(--bg);border:1px solid var(--bdr);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+  .hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--bdr-sub)}
+  .brand{font-size:14px;font-weight:650}.brand small{color:var(--muted);font-weight:400;margin-left:8px}
+  .meta{font-size:12px;color:var(--faint)}
+  .body{display:grid;grid-template-columns:224px 1fr;min-height:600px}
+
+  .rail{border-right:1px solid var(--bdr-sub);padding:18px 14px;display:flex;flex-direction:column;gap:4px}
+  .step{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:10px;transition:background .18s cubic-bezier(.32,.72,0,1);cursor:default}
+  .step.reached{cursor:pointer}.step.reached:hover{background:var(--panel)}
+  .num{flex:0 0 auto;width:22px;height:22px;border-radius:999px;display:grid;place-items:center;font:600 11px system-ui;border:1px solid var(--bdr);transition:all .18s}
+  .step .t{font-size:13px;font-weight:550;line-height:1.25}
+  .step .sub{font-size:11px;color:var(--muted);margin-top:2px}
+  .step.next{opacity:.45}.step.next .num{color:var(--faint)}
+  .step.done .num{border-color:var(--ok);color:var(--ok)}.step.done .t{color:var(--muted);font-weight:500}
+  .step.active{background:var(--accent-bg)}.step.active .num{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.05)}.step.active .t{color:#fff}
+  .prog{margin-top:auto;font-size:11px;color:var(--faint);padding:10px 12px}
+
+  .ws{padding:26px 28px;position:relative;min-width:0}
+  .view{display:none;flex-direction:column;min-height:552px;animation:fade .32s cubic-bezier(.32,.72,0,1)}
+  .view.on{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{font-size:15px;margin:0 0 4px;font-weight:600}
+  .lede{font-size:12.5px;color:var(--muted);margin:0 0 20px;max-width:640px}
+  .between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .row{display:flex;align-items:center;gap:12px}
+
+  .btn{font:550 13px system-ui;padding:9px 15px;border-radius:9px;border:1px solid var(--bdr);background:var(--panel-2);color:var(--txt);cursor:pointer;transition:background .15s,transform .1s,box-shadow .15s}
+  .btn:hover{background:var(--bdr)}.btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;box-shadow:0 6px 18px rgba(61,123,255,.32)}
+  .btn.primary:hover{background:#3570f0}
+  .btn.ghost{background:transparent;color:var(--muted)}.btn.ghost:hover{background:var(--panel);color:var(--txt)}
+  .btn.sm{padding:6px 11px;font-size:12px}.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .cta{margin-top:auto;padding-top:20px;display:flex;justify-content:flex-end;gap:10px}
+
+  .frame{border:1px solid var(--bdr-sub);border-radius:10px;overflow:hidden;background:#0c0d10;display:grid;place-items:center}
+  .frame img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+  .card{background:var(--panel);border:1px solid var(--bdr-sub);border-radius:var(--radius);padding:14px}
+  .chip{display:inline-flex;align-items:center;gap:5px;font:600 11px system-ui;padding:4px 9px;border-radius:999px;background:var(--panel-2);border:1px solid var(--bdr-sub);color:var(--muted)}
+  .chip.ok{color:var(--ok);border-color:rgba(55,208,122,.4);background:var(--ok-bg)}
+  .badge{display:inline-flex;align-items:center;gap:6px;font:600 11px system-ui;padding:5px 10px;border-radius:999px;background:var(--accent-bg);border:1px solid rgba(61,123,255,.4);color:#9dbcff}
+  .swatch{width:24px;height:24px;border-radius:6px;border:1px solid var(--bdr)}
+  .seg{display:inline-flex;border:1px solid var(--bdr-sub);border-radius:999px;overflow:hidden;font-size:12px}
+  .seg span{padding:6px 14px;color:var(--muted);cursor:pointer;transition:background .15s}.seg span.on{background:var(--accent);color:#fff}
+  .seg.plain span.on{background:var(--panel-2);color:var(--txt)}
+  .sld{display:flex;align-items:center;gap:12px;margin:10px 0}
+  .sld label{width:74px;font-size:12.5px;color:var(--muted)}
+  input[type=range]{flex:1;accent-color:var(--accent);height:3px}
+  .sld .v{width:28px;text-align:right;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .handle{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.4);transform:translate(-50%,-50%);cursor:grab;transition:transform .12s}
+  .handle:hover{transform:translate(-50%,-50%) scale(1.25)}
+  .handle.tl{background:var(--accent);box-shadow:0 0 0 3px rgba(61,123,255,.35)}
+  .drop{border:1.5px dashed var(--bdr);border-radius:10px;padding:14px;text-align:center;color:var(--muted);font-size:12.5px;cursor:pointer;transition:border-color .15s,background .15s}
+  .drop:hover{border-color:var(--accent);background:rgba(61,123,255,.05)}
+  .pulse{animation:pulse .5s ease}@keyframes pulse{0%{transform:scale(.9);opacity:.4}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+  .search{background:#0f1014;border:1px solid var(--bdr);border-radius:9px;padding:9px 12px;font-size:13px;color:var(--txt);width:100%;font-family:inherit;margin-bottom:10px}
+  .list{border:1px solid var(--bdr-sub);border-radius:10px;overflow:hidden;max-width:460px}
+  .bk{display:flex;align-items:center;gap:11px;padding:10px 13px;border-bottom:1px solid var(--bdr-sub);cursor:pointer;transition:background .13s}
+  .bk:last-child{border-bottom:0}.bk:hover{background:var(--panel)}
+  .bk .mk{width:18px;height:18px;border-radius:999px;border:1px solid var(--bdr);display:grid;place-items:center;font-size:10px;color:var(--faint);flex:0 0 auto}
+  .bk.done{color:var(--muted)}.bk.done .mk{border-color:var(--ok);color:var(--ok)}.bk.done .st{color:var(--ok)}
+  .bk.sel{background:var(--accent-bg)}.bk.sel .mk{background:var(--accent);border-color:var(--accent);color:#fff}
+  .bk .st{font-size:11px;color:var(--faint);margin-left:auto}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr"><div class="brand">Book Prep<small>prototype v3 · click through the steps</small></div><div class="meta" id="stepmeta">Step 1 of 5</div></div>
+  <div class="body">
+    <div class="rail" id="rail">
+      <div class="step" data-s="1"><div class="num">1</div><div><div class="t">Load</div><div class="sub" data-sub></div></div></div>
+      <div class="step" data-s="2"><div class="num">2</div><div><div class="t">Align</div><div class="sub" data-sub></div></div></div>
+      <div class="step" data-s="3"><div class="num">3</div><div><div class="t">Correct</div><div class="sub" data-sub></div></div></div>
+      <div class="step" data-s="4"><div class="num">4</div><div><div class="t">Book</div><div class="sub" data-sub></div></div></div>
+      <div class="step" data-s="5"><div class="num">5</div><div><div class="t">Export</div><div class="sub" data-sub></div></div></div>
+      <div class="prog">Nothing leaves your browser.</div>
+    </div>
+    <div class="ws">
+
+      <!-- 1 LOAD (spine / cover selector) -->
+      <div class="view" data-v="1">
+        <div class="between"><div><h2 id="loadH2">Upload the book's spine</h2><p class="lede" id="loadLede">Covers are usually online, but you can prep either. Photograph the face, drop it here, then straighten and colour-correct it.</p></div>
+          <div><div style="font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;text-align:right">I'm prepping a</div>
+            <div class="seg" id="faceseg"><span class="on" onclick="setMode('spine')">Spine</span><span onclick="setMode('cover')">Cover</span></div></div></div>
+        <div class="frame" style="flex:1;border-style:dashed;border-width:1px;border-color:var(--bdr)">
+          <div style="text-align:center">
+            <div style="font-size:30px;opacity:.5" id="dropIcon">▊</div>
+            <div style="margin-top:8px;color:var(--muted)" id="dropText">Drop a photo of the spine</div>
+            <div style="margin-top:14px"><span class="btn primary" onclick="go(2)">Choose a file</span></div>
+            <div style="margin-top:12px;font-size:11.5px;color:var(--faint)">Shot at an angle in warm light is fine.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 ALIGN -->
+      <div class="view" data-v="2">
+        <div class="between"><div><h2 id="alignH2">Straighten the spine</h2><p class="lede">Drag the 4 corners onto the edges. Arrow keys nudge 1px. &nbsp;<span style="color:var(--accent);cursor:pointer" onclick="go(3)">Already flat? Skip →</span></p></div>
+          <div class="seg plain"><span class="on">Grid on</span><span>off</span></div></div>
+        <div class="row" style="gap:26px;flex:1;align-items:stretch;justify-content:center">
+          <div style="flex:0 0 340px;position:relative">
+            <div style="font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px">Your photo · map the corners</div>
+            <div class="frame" style="height:340px"><img src="proto-cover.jpg" alt="" style="opacity:.9"></div>
+            <div class="handle tl" style="left:20%;top:14%"></div><div class="handle" style="left:80%;top:14%"></div>
+            <div class="handle" style="left:80%;top:94%"></div><div class="handle" style="left:20%;top:94%"></div>
+          </div>
+          <div style="flex:0 0 250px">
+            <div class="between" style="margin-bottom:7px"><span id="exLabel" style="font-size:11px;color:#9dbcff;text-transform:uppercase;letter-spacing:.06em">Straightened spine</span><span class="badge">⤓ this exports</span></div>
+            <div class="frame" style="height:340px;border-color:rgba(61,123,255,.35)"><img src="proto-cover.jpg" alt=""></div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:8px;text-align:center">saved as <b style="color:var(--txt)" id="exFile">…-spine.png</b></div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:14px;gap:8px">
+          <span class="chip ok">Top ✓</span><span class="chip ok">Right ✓</span><span class="chip ok">Bottom ✓</span><span class="chip ok">Left ✓</span>
+          <span style="color:var(--faint);font-size:12px;margin-left:6px">all four edges level</span>
+        </div>
+        <div class="cta"><span class="btn ghost" onclick="go(1)">Re-load</span><span class="btn primary" onclick="go(3)">Looks straight → Correct colour</span></div>
+      </div>
+
+      <!-- 3 CORRECT (match card only in spine mode) -->
+      <div class="view" data-v="3">
+        <div class="between"><div><h2>Correct the colour</h2><p class="lede" id="correctLede">Fix the cast, then fine-tune. Optionally drop the cover to auto-match its colours.</p></div>
+          <div class="seg plain" id="baseg"><span onclick="setBefore(true)">Before</span><span class="on" onclick="setBefore(false)">After</span></div></div>
+        <div class="row" style="gap:20px;flex:1;align-items:stretch">
+          <div style="flex:0 0 220px" class="frame"><img id="resultimg" src="proto-cover.jpg" alt=""></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+            <div class="card" id="matchcard">
+              <div class="between" style="margin-bottom:6px"><b style="font-size:12px">Match to the cover <span style="color:var(--faint);font-weight:400">· optional, also becomes your cover asset</span></b></div>
+              <div id="coverdrop" class="drop" onclick="matchCover()">Drop the cover here (grab it online) to auto-match the spine's colour</div>
+              <div id="covermatched" style="display:none">
+                <div class="row"><img src="proto-cover.jpg" style="width:34px;height:50px;object-fit:cover;border-radius:4px;border:1px solid var(--bdr)"><span class="chip ok">colours matched ✓</span><span style="font-size:11.5px;color:var(--muted)">cover asset ready</span></div>
+                <div class="sld" style="margin-top:10px"><label>Match</label><input type="range" min="0" max="100" value="80" data-f="none"><span class="v">80</span></div>
+              </div>
+            </div>
+            <div class="row" style="gap:12px;align-items:stretch">
+              <div class="card" style="flex:0 0 210px">
+                <div class="between" style="margin-bottom:8px"><b style="font-size:12px">White balance</b><span style="font-size:11px;color:var(--faint)" id="wbhex">warm cast</span></div>
+                <div class="row"><span class="btn sm" id="wbbtn" onclick="eyedrop()">⛏ Eyedrop white</span><span class="swatch" id="wbsw" style="background:#efe6d6"></span></div>
+              </div>
+              <div class="card" style="flex:1">
+                <b style="font-size:12px;display:block;margin-bottom:4px">Enhance</b>
+                <div class="sld"><label>Brightness</label><input type="range" min="-100" max="100" value="0" data-f="bri"><span class="v">0</span></div>
+                <div class="sld"><label>Contrast</label><input type="range" min="-100" max="150" value="12" data-f="con"><span class="v">12</span></div>
+                <div class="sld"><label>Saturation</label><input type="range" min="-100" max="150" value="18" data-f="sat"><span class="v">18</span></div>
+                <div class="sld"><label>Sharpen</label><input type="range" min="0" max="100" value="25" data-f="shp"><span class="v">25</span></div>
+              </div>
+            </div>
+            <div class="cta" style="padding-top:6px"><span class="btn primary" onclick="go(4)">Which book? →</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 BOOK -->
+      <div class="view" data-v="4">
+        <h2>Which book is this?</h2>
+        <p class="lede">Pick it from your Goodreads read shelf. This links the scan to the right book and marks it digitized. Green = already has that face.</p>
+        <div style="max-width:460px">
+          <input class="search" placeholder="Search your read shelf (17 books · 4 digitized)">
+          <div class="list" id="booklist">
+            <div class="bk done"><span class="mk">✓</span> Demon Copperhead <span class="st">spine ✓</span></div>
+            <div class="bk done"><span class="mk">✓</span> Small Things Like These <span class="st">spine ✓</span></div>
+            <div class="bk done"><span class="mk">✓</span> 2666 <span class="st">spine ✓</span></div>
+            <div class="bk sel" data-title="The Humans"><span class="mk">●</span> The Humans <span class="st" style="color:#9dbcff">adding now →</span></div>
+            <div class="bk" data-title="Just Mercy"><span class="mk"></span> Just Mercy <span class="st">needs spine</span></div>
+            <div class="bk" data-title="East of Eden"><span class="mk"></span> East of Eden <span class="st">needs spine</span></div>
+            <div class="bk" data-title="White Teeth"><span class="mk"></span> White Teeth <span class="st">needs spine</span></div>
+            <div class="bk" onclick="showAdd()" style="color:#9dbcff"><span class="mk" style="border-color:var(--accent);color:var(--accent)">+</span> Add a book not in your library <span class="st" style="color:var(--faint)">not on Goodreads?</span></div>
+          </div>
+          <div id="addform" class="card" style="display:none;margin-top:12px;max-width:460px">
+            <b style="font-size:12px">Add a new book</b>
+            <div class="row" style="gap:10px;margin-top:10px">
+              <input class="search" style="margin:0" placeholder="Title" id="newtitle" value="Piranesi" oninput="newSlug()">
+              <input class="search" style="margin:0" placeholder="Author" value="Susanna Clarke">
+            </div>
+            <div style="font-size:11.5px;color:var(--faint);margin-top:9px;line-height:1.5">Adds it to your shelf's manual list, which the sync merges with Goodreads (so it survives re-syncs). Tip: mark it "read" on Goodreads too, to keep them in one place.</div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:10px">saves as <b style="color:var(--txt)"><span id="slugout">the-humans</span>-<span id="slugface">spine</span>.png</b> &nbsp;→ overrides that book's faux <span id="faceword">spine</span></div>
+        </div>
+        <div class="cta"><span class="btn primary" onclick="go(5)">Export →</span></div>
+      </div>
+
+      <!-- 5 EXPORT -->
+      <div class="view" data-v="5">
+        <h2>Export</h2>
+        <p class="lede">Saved into your export folder, ready for the shelf to pick up on the next sync.</p>
+        <div class="row" style="gap:22px;flex:1;align-items:flex-start">
+          <div style="text-align:center" id="expSpine"><div class="frame" style="width:46px;height:230px"><img src="proto-spine.png" alt=""></div><div style="font-size:12px;color:var(--muted);margin-top:8px">the-humans-<b style="color:var(--txt)">spine</b>.png</div></div>
+          <div style="text-align:center" id="expCover"><div class="frame" style="width:150px;height:230px"><img src="proto-cover.jpg" alt=""></div><div style="font-size:12px;color:var(--muted);margin-top:8px">the-humans-cover.png</div></div>
+          <div style="flex:1;max-width:280px">
+            <span class="btn primary" id="expBtn" style="width:100%;justify-content:center;display:inline-flex;padding:12px" onclick="saved()">⭑ Export pair</span>
+            <div class="row" style="gap:8px;margin-top:10px" id="expAlt"><span class="btn ghost sm">Spine only</span><span class="btn ghost sm">Cover only</span></div>
+            <div class="row" style="margin-top:16px;font-size:12px;color:var(--muted)"><span class="btn ghost sm">Set folder…</span> export/</div>
+            <div id="savedchip" style="margin-top:16px;display:none"><span class="chip ok pulse">✓ Saved · The Humans digitized (5 of 17)</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  let step=1, reached=1, mode='spine'
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
+  const cap=s=>s[0].toUpperCase()+s.slice(1)
+  const doneSub=s=>({1:'the-humans.jpg',2:mode+' straightened',3:'balanced'+(mode==='spine'?' + matched':''),4:'The Humans'}[s]||'')
+  const activeSub=s=>({1:'a '+mode+' photo',2:'map the 4 corners',3:'white balance + enhance',4:'pick from your shelf',5:'save it'}[s]||'')
+
+  function setMode(m){
+    mode=m
+    $$('#faceseg span').forEach((el,i)=>el.classList.toggle('on', i===(m==='spine'?0:1)))
+    // Load
+    $('#loadH2').textContent = `Upload the book's ${m}`
+    $('#dropText').textContent = `Drop a photo of the ${m}`
+    // Align
+    $('#alignH2').textContent = `Straighten the ${m}`
+    $('#exLabel').textContent = `Straightened ${m}`
+    $('#exFile').textContent = `…-${m}.png`
+    // Correct — match-to-cover only makes sense when prepping a SPINE
+    $('#matchcard').style.display = m==='spine' ? '' : 'none'
+    $('#correctLede').textContent = m==='spine'
+      ? 'Fix the cast, then fine-tune. Optionally drop the cover to auto-match its colours.'
+      : 'Fix the cast, then fine-tune this cover.'
+    // Book + Export wording
+    $('#slugface').textContent = m; $('#faceword').textContent = m
+    $('#expSpine').style.display = m==='spine' ? '' : 'none'
+    $('#expBtn').textContent = m==='spine' ? '⭑ Export pair' : '⭑ Export cover'
+    $('#expAlt').style.display = m==='spine' ? '' : 'none'
+  }
+
+  function go(n){
+    step=n; reached=Math.max(reached,n)
+    $$('.view').forEach(v=>v.classList.toggle('on', +v.dataset.v===n))
+    const v=$(`.view[data-v="${n}"]`); v.style.animation='none'; void v.offsetWidth; v.style.animation=''
+    $('#stepmeta').textContent=`Step ${n} of 5`
+    $$('.rail .step').forEach(el=>{
+      const s=+el.dataset.s
+      el.classList.remove('done','active','next','reached')
+      if(s<reached && s!==n) el.classList.add('done')
+      if(s===n) el.classList.add('active')
+      if(s>reached) el.classList.add('next')
+      if(s<=reached) el.classList.add('reached')
+      el.querySelector('[data-sub]').textContent = s===n ? activeSub(n) : (s<reached ? doneSub(s) : '')
+      el.onclick = s<=reached ? ()=>go(s) : null
+    })
+  }
+  let warm=true, showBefore=false; const fx={bri:0,con:12,sat:18}
+  function render(){ const img=$('#resultimg'); if(!img) return
+    const wb=(warm&&!showBefore)?'sepia(.18) hue-rotate(-8deg) saturate(1.05)':(showBefore?'sepia(.28) hue-rotate(-12deg)':'')
+    const b=1+fx.bri/100,c=1+fx.con/100,s=showBefore?1:1+fx.sat/100
+    img.style.filter=`${wb} brightness(${b}) contrast(${c}) saturate(${s})` }
+  $$('input[type=range]').forEach(r=>r.addEventListener('input',()=>{ r.nextElementSibling.textContent=r.value; if(r.dataset.f in fx){fx[r.dataset.f]=+r.value} render() }))
+  function eyedrop(){ warm=false; $('#wbbtn').classList.add('on'); $('#wbbtn').textContent='✓ White set'; $('#wbsw').style.background='#f4f1ea'; $('#wbhex').textContent='#f0ece3'; render() }
+  function setBefore(b){ showBefore=b; $$('#baseg span').forEach((el,i)=>el.classList.toggle('on', i===(b?0:1))); render() }
+  function matchCover(){ $('#coverdrop').style.display='none'; $('#covermatched').style.display='block' }
+  function pickBook(el){ $$('.bk').forEach(b=>b.classList.remove('sel')); el.classList.add('sel')
+    const t=el.dataset.title||''; $('#slugout').textContent=t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') }
+  function saved(){ $('#savedchip').style.display='block' }
+  function showAdd(){ $('#addform').style.display='block'; $$('.bk').forEach(b=>b.classList.remove('sel')); newSlug() }
+  function newSlug(){ const t=$('#newtitle').value; $('#slugout').textContent=t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'new-book' }
+  document.addEventListener('click',e=>{ const bk=e.target.closest('.bk[data-title]'); if(bk) pickBook(bk) })
+  Object.assign(window,{go,setMode,eyedrop,setBefore,matchCover,saved,showAdd,newSlug})
+  setMode('spine'); go(1); render()
+</script>
+</body>
+</html>

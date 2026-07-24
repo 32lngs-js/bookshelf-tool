@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root{
+    --bg:#15161b; --panel:rgba(255,255,255,.035); --panel-2:rgba(255,255,255,.055);
+    --bdr:rgba(255,255,255,.09); --bdr-sub:rgba(255,255,255,.055);
+    --txt:#eceded; --muted:rgba(255,255,255,.46); --faint:rgba(255,255,255,.28);
+    --accent:#3d7bff; --accent-bg:rgba(61,123,255,.12); --accent-bdr:rgba(61,123,255,.5);
+    --ok:#37d07a; --radius:12px;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#0c0d10;color:var(--txt);padding:40px}
+  .cap{font:600 13px system-ui;color:#8a8b93;margin:34px 0 10px;letter-spacing:.02em}
+  .cap b{color:#cfd0d6}
+
+  /* app frame */
+  .app{width:1180px;background:var(--bg);border:1px solid var(--bdr);border-radius:16px;overflow:hidden;
+       box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  .hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--bdr-sub)}
+  .hdr .brand{font-size:14px;font-weight:650;letter-spacing:.01em}
+  .hdr .brand small{color:var(--muted);font-weight:400;margin-left:8px}
+  .hdr .meta{font-size:12px;color:var(--faint)}
+  .body{display:grid;grid-template-columns:232px 1fr;min-height:560px}
+
+  /* left rail — the stepper */
+  .rail{border-right:1px solid var(--bdr-sub);padding:18px 14px;display:flex;flex-direction:column;gap:4px}
+  .step{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:10px;transition:background .15s}
+  .step .num{flex:0 0 auto;width:22px;height:22px;border-radius:999px;display:grid;place-items:center;
+       font:600 11px system-ui;border:1px solid var(--bdr)}
+  .step .t{font-size:13px;font-weight:550;line-height:1.25}
+  .step .sub{font-size:11px;color:var(--muted);margin-top:2px}
+  .step.next{opacity:.5}
+  .step.next .num{color:var(--faint)}
+  .step.done .num{background:transparent;border-color:var(--ok);color:var(--ok)}
+  .step.done .t{color:var(--muted);font-weight:500}
+  .step.active{background:var(--accent-bg)}
+  .step.active .num{background:var(--accent);border-color:var(--accent);color:#fff}
+  .step.active .t{color:#fff}
+  .rail .prog{margin-top:auto;font-size:11px;color:var(--faint);padding:10px 12px}
+
+  /* workspace */
+  .ws{padding:26px 28px;display:flex;flex-direction:column;min-width:0}
+  .ws h2{font-size:15px;margin:0 0 4px;font-weight:600}
+  .ws .lede{font-size:12.5px;color:var(--muted);margin:0 0 20px}
+
+  .ph{background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 10px,rgba(255,255,255,.05) 10px 20px);
+      border:1px dashed var(--bdr);border-radius:10px;display:grid;place-items:center;color:var(--faint);font-size:12px}
+  .card{background:var(--panel);border:1px solid var(--bdr-sub);border-radius:var(--radius);padding:16px}
+
+  .btn{font:550 13px system-ui;padding:9px 15px;border-radius:9px;border:1px solid var(--bdr);
+       background:var(--panel-2);color:var(--txt);cursor:pointer;transition:background .15s,transform .12s}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;
+       box-shadow:0 6px 18px rgba(61,123,255,.35)}
+  .btn.ghost{background:transparent;color:var(--muted)}
+  .btn.sm{padding:6px 11px;font-size:12px}
+
+  .chip{display:inline-flex;align-items:center;gap:5px;font:600 11px system-ui;padding:4px 9px;border-radius:999px;
+        background:var(--panel-2);border:1px solid var(--bdr-sub);color:var(--muted)}
+  .chip.ok{color:var(--ok);border-color:rgba(55,208,122,.4);background:rgba(55,208,122,.08)}
+
+  .sld{display:flex;align-items:center;gap:12px;margin:11px 0}
+  .sld label{width:78px;font-size:12.5px;color:var(--muted)}
+  .track{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.1);position:relative}
+  .track i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:rgba(255,255,255,.32)}
+  .track b{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .track.acc i{background:var(--accent)} .track.acc b{background:var(--accent)}
+  .sld .v{width:30px;text-align:right;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+
+  .swatch{width:26px;height:26px;border-radius:6px;border:1px solid var(--bdr)}
+  .row{display:flex;align-items:center;gap:12px}
+  .between{display:flex;align-items:center;justify-content:space-between}
+  .optional{font-size:12px;color:var(--faint);padding:10px 0;border-top:1px solid var(--bdr-sub);margin-top:14px}
+  .cta{margin-top:auto;padding-top:20px;display:flex;justify-content:flex-end;gap:10px}
+  .seg{display:inline-flex;border:1px solid var(--bdr-sub);border-radius:999px;overflow:hidden;font-size:11.5px}
+  .seg span{padding:5px 12px;color:var(--muted)} .seg span.on{background:var(--panel-2);color:var(--txt)}
+  .field{background:#0f1014;border:1px solid var(--bdr);border-radius:9px;padding:9px 12px;font-size:13px;color:var(--txt)}
+</style>
+</head>
+<body>
+
+<!-- ============ STATE 1 — LOAD ============ -->
+<div class="cap"><b>State 1 · Load</b> — clean landing; the whole pipeline is one dimmed rail, not 35 live controls</div>
+<div class="app" id="s1">
+  <div class="hdr"><div class="brand">Spine / Cover Prep<small>book image tool</small></div><div class="meta">Step 1 of 5</div></div>
+  <div class="body">
+    <div class="rail">
+      <div class="step active"><div class="num">1</div><div><div class="t">Load</div><div class="sub">a photo of the spine</div></div></div>
+      <div class="step next"><div class="num">2</div><div><div class="t">Align</div></div></div>
+      <div class="step next"><div class="num">3</div><div><div class="t">Correct</div></div></div>
+      <div class="step next"><div class="num">4</div><div><div class="t">Name</div></div></div>
+      <div class="step next"><div class="num">5</div><div><div class="t">Export</div></div></div>
+      <div class="prog">Nothing leaves your browser.</div>
+    </div>
+    <div class="ws">
+      <div class="between"><div><h2>Load a photo</h2><p class="lede">Spine or cover, they straighten the same way. Shot at an angle in warm light is fine.</p></div>
+        <div class="seg" style="font-size:12.5px"><span class="on">Spine</span><span>Cover</span></div></div>
+      <div class="ph" style="flex:1;min-height:300px;border-style:dashed">
+        <div style="text-align:center">
+          <div style="font-size:30px;opacity:.5">⬍</div>
+          <div style="margin-top:8px;color:var(--muted)">Drop an image here</div>
+          <div style="margin-top:14px"><span class="btn primary">Choose a file</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STATE 2 — ALIGN ============ -->
+<div class="cap"><b>State 2 · Align</b> — source + live result side by side; level-lock chips; one clear "next" when straight</div>
+<div class="app" id="s2">
+  <div class="hdr"><div class="brand">Spine / Cover Prep</div><div class="meta">Step 2 of 5</div></div>
+  <div class="body">
+    <div class="rail">
+      <div class="step done"><div class="num">✓</div><div><div class="t">Load</div><div class="sub">the-humans.jpg</div></div></div>
+      <div class="step active"><div class="num">2</div><div><div class="t">Align</div><div class="sub">map the 4 corners</div></div></div>
+      <div class="step next"><div class="num">3</div><div><div class="t">Correct</div></div></div>
+      <div class="step next"><div class="num">4</div><div><div class="t">Name</div></div></div>
+      <div class="step next"><div class="num">5</div><div><div class="t">Export</div></div></div>
+      <div class="prog">Step 2 of 5</div>
+    </div>
+    <div class="ws">
+      <div class="between"><div><h2>Straighten it</h2><p class="lede">Drag the 4 corners onto the edges. Arrow keys nudge 1px. &nbsp;<span style="color:var(--accent)">Already flat? Skip straightening →</span></p></div>
+        <div class="seg"><span class="on">Grid on</span><span>off</span></div></div>
+      <div class="row" style="gap:18px;flex:1">
+        <div style="flex:1.1;position:relative">
+          <div class="ph" style="height:340px">source · drag corners</div>
+          <div style="position:absolute;left:8px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(61,123,255,.3)"></div>
+          <div style="position:absolute;right:8px;top:8px;width:12px;height:12px;border-radius:50%;background:#fff"></div>
+          <div style="position:absolute;right:8px;bottom:8px;width:12px;height:12px;border-radius:50%;background:#fff"></div>
+          <div style="position:absolute;left:8px;bottom:8px;width:12px;height:12px;border-radius:50%;background:#fff"></div>
+        </div>
+        <div style="flex:.9"><div class="ph" style="height:340px">live result</div></div>
+      </div>
+      <div class="row" style="margin-top:14px;gap:8px">
+        <span class="chip ok">Top ✓</span><span class="chip ok">Right ✓</span><span class="chip ok">Bottom ✓</span><span class="chip ok">Left ✓</span>
+        <span style="color:var(--faint);font-size:12px;margin-left:6px">all four edges level</span>
+      </div>
+      <div class="cta"><span class="btn ghost">Re-do corners</span><span class="btn primary">Looks straight → Correct colour</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STATE 3 — CORRECT ============ -->
+<div class="cap"><b>State 3 · Correct</b> — pipeline order: white balance first, then enhance; match-to-cover tucked as optional; before/after</div>
+<div class="app" id="s3">
+  <div class="hdr"><div class="brand">Spine / Cover Prep</div><div class="meta">Step 3 of 5</div></div>
+  <div class="body">
+    <div class="rail">
+      <div class="step done"><div class="num">✓</div><div><div class="t">Load</div><div class="sub">the-humans.jpg</div></div></div>
+      <div class="step done"><div class="num">✓</div><div><div class="t">Align</div><div class="sub">4 corners locked</div></div></div>
+      <div class="step active"><div class="num">3</div><div><div class="t">Correct</div><div class="sub">white balance + enhance</div></div></div>
+      <div class="step next"><div class="num">4</div><div><div class="t">Name</div></div></div>
+      <div class="step next"><div class="num">5</div><div><div class="t">Export</div></div></div>
+      <div class="prog">Step 3 of 5</div>
+    </div>
+    <div class="ws">
+      <div class="between"><div><h2>Correct the colour</h2><p class="lede">Fix the cast first, then fine-tune.</p></div>
+        <div class="seg"><span>Before</span><span class="on">After</span></div></div>
+      <div class="row" style="gap:20px;flex:1;align-items:stretch">
+        <div style="flex:1"><div class="ph" style="height:100%;min-height:300px">result preview</div></div>
+        <div style="flex:0 0 300px;display:flex;flex-direction:column">
+          <div class="card">
+            <div class="between" style="margin-bottom:10px"><b style="font-size:12px">White balance</b><span style="font-size:11px;color:var(--faint)">#e0e7f7</span></div>
+            <div class="row"><span class="btn sm">⛏ Eyedrop white</span><span class="swatch" style="background:#e0e7f7"></span></div>
+            <div class="sld" style="margin-top:12px"><label>Strength</label><div class="track acc"><i style="width:100%"></i><b style="left:100%"></b></div><span class="v">100</span></div>
+          </div>
+          <div style="height:12px"></div>
+          <div class="card">
+            <b style="font-size:12px;display:block;margin-bottom:6px">Enhance</b>
+            <div class="sld"><label>Brightness</label><div class="track"><i style="width:50%"></i><b style="left:50%"></b></div><span class="v">0</span></div>
+            <div class="sld"><label>Contrast</label><div class="track"><i style="width:56%"></i><b style="left:56%"></b></div><span class="v">12</span></div>
+            <div class="sld"><label>Saturation</label><div class="track"><i style="width:58%"></i><b style="left:58%"></b></div><span class="v">18</span></div>
+            <div class="sld"><label>Sharpen</label><div class="track"><i style="width:25%"></i><b style="left:25%"></b></div><span class="v">25</span></div>
+          </div>
+          <div class="optional">▸ Match to cover &nbsp;·&nbsp; ▸ Auto levels &nbsp;<span style="color:var(--faint)">(optional)</span></div>
+          <div class="cta"><span class="btn primary">Name it →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STATE 4 — NAME ============ -->
+<div class="cap"><b>State 4 · Name</b> — one small decision, three ways to make it</div>
+<div class="app" id="s4">
+  <div class="hdr"><div class="brand">Spine / Cover Prep</div><div class="meta">Step 4 of 5</div></div>
+  <div class="body">
+    <div class="rail">
+      <div class="step done"><div class="num">✓</div><div><div class="t">Load</div><div class="sub">the-humans.jpg</div></div></div>
+      <div class="step done"><div class="num">✓</div><div><div class="t">Align</div><div class="sub">4 corners locked</div></div></div>
+      <div class="step done"><div class="num">✓</div><div><div class="t">Correct</div><div class="sub">balanced + enhanced</div></div></div>
+      <div class="step active"><div class="num">4</div><div><div class="t">Name</div><div class="sub">so the pair groups</div></div></div>
+      <div class="step next"><div class="num">5</div><div><div class="t">Export</div></div></div>
+      <div class="prog">Step 4 of 5</div>
+    </div>
+    <div class="ws">
+      <h2>Name this book</h2>
+      <p class="lede">The cover and spine export as a matched pair grouped under this name.</p>
+      <div class="row" style="gap:20px;flex:1;align-items:flex-start">
+        <div class="ph" style="flex:0 0 150px;height:230px">spine</div>
+        <div style="flex:1;max-width:420px">
+          <div class="row" style="gap:10px;margin-bottom:14px"><span class="btn sm ghost">Pick from shelf ▾</span><span style="color:var(--faint)">or</span><span class="btn sm">Read title (OCR)</span></div>
+          <div class="field" style="width:100%">the humans</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:8px">saves as <b style="color:var(--txt)">the-humans</b>-cover.png / -spine.png</div>
+          <div class="cta" style="justify-content:flex-start;margin-top:24px"><span class="btn primary">Export →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STATE 5 — EXPORT ============ -->
+<div class="cap"><b>State 5 · Export</b> — the pair, one primary action, quiet alternates, a real done-state</div>
+<div class="app" id="s5">
+  <div class="hdr"><div class="brand">Spine / Cover Prep</div><div class="meta">Step 5 of 5</div></div>
+  <div class="body">
+    <div class="rail">
+      <div class="step done"><div class="num">✓</div><div><div class="t">Load</div></div></div>
+      <div class="step done"><div class="num">✓</div><div><div class="t">Align</div></div></div>
+      <div class="step done"><div class="num">✓</div><div><div class="t">Correct</div></div></div>
+      <div class="step done"><div class="num">✓</div><div><div class="t">Name</div><div class="sub">the-humans</div></div></div>
+      <div class="step active"><div class="num">5</div><div><div class="t">Export</div><div class="sub">save the pair</div></div></div>
+      <div class="prog">Step 5 of 5</div>
+    </div>
+    <div class="ws">
+      <h2>Export the pair</h2>
+      <p class="lede">Saved into your export folder, ready to drop onto the shelf.</p>
+      <div class="row" style="gap:22px;flex:1;align-items:flex-start">
+        <div style="text-align:center"><div class="ph" style="width:150px;height:230px">cover</div><div style="font-size:12px;color:var(--muted);margin-top:8px">the-humans-cover.png</div></div>
+        <div style="text-align:center"><div class="ph" style="width:44px;height:230px">spine</div><div style="font-size:12px;color:var(--muted);margin-top:8px">-spine.png</div></div>
+        <div style="flex:1;max-width:280px">
+          <span class="btn primary" style="width:100%;justify-content:center;display:inline-flex;padding:12px">⭑ Export pair</span>
+          <div class="row" style="gap:8px;margin-top:10px"><span class="btn ghost sm">Cover only</span><span class="btn ghost sm">Spine only</span></div>
+          <div class="row" style="margin-top:16px;font-size:12px;color:var(--muted)"><span class="btn ghost sm">Set folder…</span> export/</div>
+          <div class="chip ok" style="margin-top:16px">✓ Saved both files</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

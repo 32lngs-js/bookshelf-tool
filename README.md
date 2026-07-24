@@ -21,7 +21,7 @@ there; this is the tool that feeds it.
 - **Enhance** — brightness, contrast, saturation, sharpen, and one-click auto-levels.
 - **Match to cover** — color-match a scanned spine to the book's cover so they read
   as the same edition.
-- **Name it** — pick from a book list, read the title off the cover with OCR, or type
+- **Name it** — pick from a book list, or type
   a slug.
 - **Export** — a matched `<name>-cover.png` / `<name>-spine.png` pair, straight into a
   folder you choose (Chrome/Edge) or to Downloads.

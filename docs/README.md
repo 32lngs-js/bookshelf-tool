@@ -43,9 +43,9 @@ The tool is two panels: **Source** (left) and **Result** (right).
    like the same edition.
 5. **Enhance.** Output height, brightness, contrast, saturation, sharpen, plus **Auto levels**
    for a quick per-channel contrast stretch.
-6. **Name it.** Pick the book from the dropdown (populated from the optional `books.js`), hit
-   **Auto-name (OCR)** to read the title off the cover, or type a slug. This becomes the
-   `<slug>` the exports are grouped under.
+6. **Name it.** Pick the book from your Goodreads read shelf (the picker, populated from the
+   optional `books.js`), or "Add a book" manually. This becomes the `<slug>` the exports are
+   grouped under, which links the scan to that book on the shelf.
 7. **Export.** **Cover**, **Spine**, or **Pair** (both, grouped under one slug). Use
    **Set export folder…** to save straight into a folder (Chrome/Edge File System Access API);
    otherwise the files land in Downloads.
@@ -66,7 +66,5 @@ entry typically needs: the spine image, the cover image, the spine's pixel width
 ## Notes
 
 - **Everything is client-side.** Images are read into a `<canvas>` and never uploaded.
-- **OCR** lazy-loads Tesseract.js from a CDN only when you click Auto-name, so it needs
-  a network connection for that one feature; nothing else does.
 - **`books.js`** is optional sample data for the name picker. Replace it with your own
   list or delete it.

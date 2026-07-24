@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  body{margin:0}
+  a{color:var(--accent,#3f6ad4);text-decoration:none}
+  a:hover{color:var(--accent,#3f6ad4);opacity:.8}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{transform:scale(.86);opacity:.3}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+  @keyframes loupe{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="--bg:#ece8df;--panel:#faf8f3;--panel2:#f1ede4;--bdr:rgba(30,27,22,.15);--bdr-sub:rgba(30,27,22,.08);--ink:#211e18;--muted:rgba(33,30,24,.56);--faint:rgba(33,30,24,.34);--accent:#3f6ad4;--accent-bg:rgba(63,106,212,.1);--accent-bdr:rgba(63,106,212,.42);--accent-ink:#3f6ad4;--ok:#2f9e63;--ok-bg:rgba(47,158,99,.1);--px:30px;--py:28px;--cpad:15px;min-height:100vh;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;display:grid;place-items:center;padding:30px 18px;box-sizing:border-box">
+
+  <div style="width:min(1200px,100%);background:var(--panel);border:1px solid var(--bdr);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(30,27,22,.35),0 2px 8px rgba(30,27,22,.06)">
+
+    <!-- HEADER -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 22px;border-bottom:1px solid var(--bdr-sub)">
+      <span style="font-family:'IBM Plex Serif',serif;font-weight:600;font-size:17px;letter-spacing:-.01em">Spine <span style="color:var(--faint);font-weight:500">/</span> Cover Prep</span>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button onClick="{{ toggleTheme }}" title="Toggle theme" style="width:30px;height:30px;border-radius:8px;border:1px solid var(--bdr);background:var(--panel2);color:var(--muted);cursor:pointer;font-size:13px;display:grid;place-items:center;padding:0"><span ref="{{ setThemeIcon }}">◐</span></button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:236px 1fr;min-height:600px">
+
+      <!-- RAIL -->
+      <div ref="{{ setRail }}" style="border-right:1px solid var(--bdr-sub);padding:18px 14px;display:flex;flex-direction:column;gap:3px;background:var(--panel2)">
+        <div data-step="1" onClick="{{ nav }}" style="display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:10px">
+          <div data-num style="flex:0 0 auto;width:23px;height:23px;border-radius:999px;display:grid;place-items:center;font:600 11px 'IBM Plex Mono',monospace;border:1px solid var(--bdr)">1</div>
+          <div style="min-width:0"><div data-t style="font-size:13px;font-weight:600;line-height:1.25">Load</div></div>
+        </div>
+        <div data-step="2" onClick="{{ nav }}" style="display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:10px">
+          <div data-num style="flex:0 0 auto;width:23px;height:23px;border-radius:999px;display:grid;place-items:center;font:600 11px 'IBM Plex Mono',monospace;border:1px solid var(--bdr)">2</div>
+          <div style="min-width:0"><div data-t style="font-size:13px;font-weight:600;line-height:1.25">Align</div></div>
+        </div>
+        <div data-step="3" onClick="{{ nav }}" style="display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:10px">
+          <div data-num style="flex:0 0 auto;width:23px;height:23px;border-radius:999px;display:grid;place-items:center;font:600 11px 'IBM Plex Mono',monospace;border:1px solid var(--bdr)">3</div>
+          <div style="min-width:0"><div data-t style="font-size:13px;font-weight:600;line-height:1.25">Correct</div></div>
+        </div>
+        <div data-step="4" onClick="{{ nav }}" style="display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:10px">
+          <div data-num style="flex:0 0 auto;width:23px;height:23px;border-radius:999px;display:grid;place-items:center;font:600 11px 'IBM Plex Mono',monospace;border:1px solid var(--bdr)">4</div>
+          <div style="min-width:0"><div data-t style="font-size:13px;font-weight:600;line-height:1.25">Book</div></div>
+        </div>
+        <div data-step="5" onClick="{{ nav }}" style="display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:10px">
+          <div data-num style="flex:0 0 auto;width:23px;height:23px;border-radius:999px;display:grid;place-items:center;font:600 11px 'IBM Plex Mono',monospace;border:1px solid var(--bdr)">5</div>
+          <div style="min-width:0"><div data-t style="font-size:13px;font-weight:600;line-height:1.25">Export</div></div>
+        </div>
+        <div style="margin-top:auto"></div>
+      </div>
+
+      <!-- WORKSPACE -->
+      <div style="padding:var(--py) var(--px);position:relative;min-width:0">
+
+        <!-- VIEW 1 — LOAD -->
+        <div data-v="1" style="display:flex;flex-direction:column;min-height:544px;animation:fadeUp .34s cubic-bezier(.32,.72,0,1)">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px">
+            <div>
+              <h2 ref="{{ setLoadH }}" style="font-family:'IBM Plex Serif',serif;font-size:22px;margin:0 0 6px;font-weight:600;letter-spacing:-.01em">Load a photo of the spine</h2>
+              <p ref="{{ setLoadLede }}" style="font-size:13px;line-height:1.55;color:var(--muted);margin:0;max-width:520px;display:none"></p>
+            </div>
+            <div style="display:inline-flex;border:1px solid var(--bdr);border-radius:999px;overflow:hidden;font-size:12.5px;flex:0 0 auto">
+              <span data-seg="spine" onClick="{{ modeSpine }}" style="padding:7px 15px;cursor:pointer;background:var(--accent);color:#fff;font-weight:500">Spine</span>
+              <span data-seg="cover" onClick="{{ modeCover }}" style="padding:7px 15px;cursor:pointer;color:var(--muted)">Cover</span>
+            </div>
+          </div>
+          <div onClick="{{ nav2 }}" style="flex:1;border:1.5px dashed var(--bdr);border-radius:14px;display:grid;place-items:center;background:repeating-linear-gradient(-45deg,transparent 0 11px,rgba(30,27,22,.025) 11px 22px);cursor:pointer;transition:border-color .18s,background .18s" style-hover="border-color:var(--accent);background:var(--accent-bg)">
+            <div style="text-align:center;padding:30px">
+              <div style="width:56px;height:56px;margin:0 auto;border-radius:14px;border:1px solid var(--bdr);background:var(--panel);display:grid;place-items:center;font-size:22px;color:var(--accent)">↧</div>
+              <div ref="{{ setDropText }}" style="margin-top:16px;font-size:14px;font-weight:500">Drop a photo, or click to choose</div>
+              <div style="margin-top:18px"><span style="display:inline-block;font:600 13px 'IBM Plex Sans';padding:10px 18px;border-radius:9px;background:var(--accent);color:#fff;box-shadow:0 6px 16px -4px var(--accent-bdr)">Choose a file</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2 — ALIGN -->
+        <div data-v="2" style="display:none;flex-direction:column;min-height:544px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px">
+            <div>
+              <h2 ref="{{ setAlignH }}" style="font-family:'IBM Plex Serif',serif;font-size:22px;margin:0 0 6px;font-weight:600;letter-spacing:-.01em">Straighten the spine</h2>
+              <p style="font-size:13px;line-height:1.55;color:var(--muted);margin:0;max-width:560px">Drag <b style="color:var(--ink);font-weight:600">TL → TR → BR → BL</b> onto the corners. <span onClick="{{ nav3 }}" style="color:var(--accent);cursor:pointer;font-weight:500">Already flat? Skip →</span></p>
+            </div>
+            <div style="display:inline-flex;border:1px solid var(--bdr-sub);border-radius:999px;overflow:hidden;font-size:11.5px;flex:0 0 auto">
+              <span style="padding:6px 12px;background:var(--panel2);color:var(--ink)">Grid</span><span style="padding:6px 12px;color:var(--muted)">Loupe</span>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:26px;flex:1;align-items:stretch;justify-content:center">
+            <!-- SOURCE -->
+            <div style="flex:0 0 360px;display:flex;flex-direction:column">
+              <div style="position:relative;flex:1;border:1px solid var(--bdr-sub);border-radius:12px;overflow:hidden;background:#0d0b09;display:grid;place-items:center">
+                <div style="transform:rotate(-4deg) skewY(-3deg) scale(1.02);filter:sepia(.32) saturate(1.15) brightness(1.05) blur(.6px)">
+                  <div style="width:74px;height:300px;border-radius:2px;background:linear-gradient(100deg,#0f2f4a,#164a6b 55%,#0f2f4a);box-shadow:0 8px 30px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 0;position:relative">
+                    <div style="writing-mode:vertical-rl;transform:rotate(180deg);color:#eaf3fb;font-family:'IBM Plex Serif',serif;font-weight:600;font-size:17px;letter-spacing:.04em;margin-top:8px">THE HUMANS</div>
+                    <div style="writing-mode:vertical-rl;transform:rotate(180deg);color:#9fc4dd;font:500 10px 'IBM Plex Sans';letter-spacing:.16em">MATT HAIG</div>
+                    <div style="width:16px;height:16px;border-radius:2px;background:#eaf3fb;opacity:.85"></div>
+                  </div>
+                </div>
+                <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/100% 33.33%,linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/33.33% 100%;opacity:.5"></div>
+                <div data-h="TL" style="position:absolute;left:31%;top:16%;width:15px;height:15px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(63,106,212,.35),0 0 0 1px rgba(255,255,255,.6) inset;transform:translate(-50%,-50%);cursor:grab"></div>
+                <div data-h="TR" style="position:absolute;left:69%;top:12%;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35);transform:translate(-50%,-50%);cursor:grab"></div>
+                <div data-h="BR" style="position:absolute;left:70%;top:90%;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35);transform:translate(-50%,-50%);cursor:grab"></div>
+                <div data-h="BL" style="position:absolute;left:30%;top:94%;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35);transform:translate(-50%,-50%);cursor:grab"></div>
+                <div style="position:absolute;right:10px;top:10px;width:72px;height:72px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(0,0,0,.5);background:radial-gradient(circle at 40% 40%,#1a5175,#0f2f4a);overflow:hidden;animation:loupe .3s ease">
+                  <div style="position:absolute;left:50%;top:0;width:1px;height:100%;background:rgba(255,80,80,.8);transform:translateX(-50%)"></div>
+                  <div style="position:absolute;top:50%;left:0;height:1px;width:100%;background:rgba(255,80,80,.8);transform:translateY(-50%)"></div>
+                </div>
+              </div>
+            </div>
+            <!-- RESULT -->
+            <div style="flex:0 0 220px;display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                <span ref="{{ setExLabel }}" style="font:500 10px 'IBM Plex Mono',monospace;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.09em">Flattened spine</span>
+              </div>
+              <div style="flex:1;border:1px solid var(--accent-bdr);border-radius:12px;overflow:hidden;background:#0d0b09;display:grid;place-items:center;padding:14px">
+                <div style="width:64px;height:100%;max-height:300px;border-radius:2px;background:linear-gradient(100deg,#0f2f4a,#164a6b 55%,#0f2f4a);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 0">
+                  <div style="writing-mode:vertical-rl;transform:rotate(180deg);color:#eaf3fb;font-family:'IBM Plex Serif',serif;font-weight:600;font-size:15px;letter-spacing:.04em;margin-top:6px">THE HUMANS</div>
+                  <div style="writing-mode:vertical-rl;transform:rotate(180deg);color:#9fc4dd;font:500 9px 'IBM Plex Sans';letter-spacing:.16em">MATT HAIG</div>
+                  <div style="width:14px;height:14px;border-radius:2px;background:#eaf3fb;opacity:.85"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:auto;padding-top:20px;display:flex;justify-content:flex-end;gap:10px">
+            <button onClick="{{ nav1 }}" style="font:500 13px 'IBM Plex Sans';padding:10px 16px;border-radius:9px;border:1px solid var(--bdr);background:transparent;color:var(--muted);cursor:pointer">Re-load</button>
+            <button onClick="{{ nav3 }}" style="font:600 13px 'IBM Plex Sans';padding:10px 18px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 6px 16px -4px var(--accent-bdr)">Correct colour →</button>
+          </div>
+        </div>
+
+        <!-- VIEW 3 — CORRECT -->
+        <div data-v="3" style="display:none;flex-direction:column;min-height:544px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px">
+            <div>
+              <h2 style="font-family:'IBM Plex Serif',serif;font-size:22px;margin:0 0 6px;font-weight:600;letter-spacing:-.01em">Correct the colour</h2>
+              <p ref="{{ setCorrectLede }}" style="font-size:13px;line-height:1.55;color:var(--muted);margin:0;max-width:560px">White balance first, then fine-tune.</p>
+            </div>
+            <div style="display:inline-flex;border:1px solid var(--bdr-sub);border-radius:999px;overflow:hidden;font-size:11.5px;flex:0 0 auto">
+              <span data-ba="before" onClick="{{ beforeOn }}" style="padding:6px 13px;cursor:pointer;color:var(--muted)">Before</span>
+              <span data-ba="after" onClick="{{ beforeOff }}" style="padding:6px 13px;cursor:pointer;background:var(--panel2);color:var(--ink)">After</span>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:20px;flex:1;align-items:stretch">
+            <div style="flex:0 0 230px;border:1px solid var(--bdr-sub);border-radius:12px;overflow:hidden;background:#0d0b09;display:grid;place-items:center;padding:16px">
+              <div ref="{{ setResult }}" style="width:66px;height:100%;max-height:310px;border-radius:2px;background:linear-gradient(100deg,#0f2f4a,#164a6b 55%,#0f2f4a);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 0;transition:filter .18s">
+                <div style="writing-mode:vertical-rl;transform:rotate(180deg);color:#eaf3fb;font-family:'IBM Plex Serif',serif;font-weight:600;font-size:15px;letter-spacing:.04em;margin-top:6px">THE HUMANS</div>
+                <div style="writing-mode:vertical-rl;transform:rotate(180deg);color:#9fc4dd;font:500 9px 'IBM Plex Sans';letter-spacing:.16em">MATT HAIG</div>
+                <div style="width:14px;height:14px;border-radius:2px;background:#eaf3fb;opacity:.85"></div>
+              </div>
+            </div>
+
+            <div style="flex:1;display:flex;flex-direction:column;gap:12px;min-width:0">
+              <div ref="{{ setMatchCard }}" style="background:var(--panel2);border:1px solid var(--bdr-sub);border-radius:12px;padding:var(--cpad)">
+                <div style="font-size:12px;font-weight:600;margin-bottom:8px">Match to cover <span style="color:var(--faint);font-weight:400">· optional</span></div>
+                <div ref="{{ setCoverDrop }}" onClick="{{ matchCover }}" style="border:1.5px dashed var(--bdr);border-radius:10px;padding:13px;text-align:center;color:var(--muted);font-size:12.5px;cursor:pointer">Drop the cover to match its tone →</div>
+                <div ref="{{ setCoverMatched }}" style="display:none">
+                  <div style="display:flex;align-items:center;gap:11px">
+                    <div style="width:34px;height:50px;border-radius:4px;border:1px solid var(--bdr);background:linear-gradient(150deg,#0f2f4a,#164a6b);flex:0 0 auto"></div>
+                    <span style="display:inline-flex;align-items:center;gap:5px;font:600 11px 'IBM Plex Mono',monospace;padding:4px 9px;border-radius:999px;color:var(--ok);border:1px solid rgba(47,158,99,.4);background:var(--ok-bg)">matched ✓</span>
+                    <span style="font:400 11.5px 'IBM Plex Mono',monospace;color:var(--muted)">cover ready</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px;margin-top:12px"><label style="width:74px;font-size:12.5px;color:var(--muted)">Match</label><input type="range" min="0" max="100" value="80" data-f="none" onInput="{{ onSlider }}" style="flex:1;accent-color:var(--accent);height:3px"><span data-vfor style="width:30px;text-align:right;font:400 12px 'IBM Plex Mono',monospace;color:var(--faint)">80</span></div>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:12px;align-items:stretch">
+                <div style="flex:0 0 200px;background:var(--panel2);border:1px solid var(--bdr-sub);border-radius:12px;padding:var(--cpad)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><b style="font-size:12px">White balance</b><span ref="{{ setWbHex }}" style="font:400 11px 'IBM Plex Mono',monospace;color:var(--faint)">warm cast</span></div>
+                  <div style="display:flex;align-items:center;gap:9px"><button ref="{{ setWbBtn }}" onClick="{{ eyedrop }}" style="font:500 12px 'IBM Plex Sans';padding:7px 11px;border-radius:8px;border:1px solid var(--bdr);background:var(--panel);color:var(--ink);cursor:pointer;flex:1">⛏ Eyedrop white</button><span ref="{{ setWbSw }}" style="width:26px;height:26px;border-radius:6px;border:1px solid var(--bdr);background:#efe4cf;flex:0 0 auto"></span></div>
+                </div>
+                <div style="flex:1;background:var(--panel2);border:1px solid var(--bdr-sub);border-radius:12px;padding:var(--cpad)">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><b style="font-size:12px">Enhance</b><button onClick="{{ autoLevels }}" style="font:500 11px 'IBM Plex Sans';padding:4px 9px;border-radius:7px;border:1px solid var(--bdr);background:var(--panel);color:var(--muted);cursor:pointer">Auto levels</button></div>
+                  <div style="display:flex;align-items:center;gap:12px;margin:9px 0"><label style="width:74px;font-size:12.5px;color:var(--muted)">Brightness</label><input type="range" min="-100" max="100" value="0" data-f="bri" onInput="{{ onSlider }}" style="flex:1;accent-color:var(--accent);height:3px"><span data-vfor style="width:30px;text-align:right;font:400 12px 'IBM Plex Mono',monospace;color:var(--faint)">0</span></div>
+                  <div style="display:flex;align-items:center;gap:12px;margin:9px 0"><label style="width:74px;font-size:12.5px;color:var(--muted)">Contrast</label><input type="range" min="-100" max="150" value="12" data-f="con" onInput="{{ onSlider }}" style="flex:1;accent-color:var(--accent);height:3px"><span data-vfor style="width:30px;text-align:right;font:400 12px 'IBM Plex Mono',monospace;color:var(--faint)">12</span></div>
+                  <div style="display:flex;align-items:center;gap:12px;margin:9px 0"><label style="width:74px;font-size:12.5px;color:var(--muted)">Saturation</label><input type="range" min="-100" max="150" value="18" data-f="sat" onInput="{{ onSlider }}" style="flex:1;accent-color:var(--accent);height:3px"><span data-vfor style="width:30px;text-align:right;font:400 12px 'IBM Plex Mono',monospace;color:var(--faint)">18</span></div>
+                  <div style="display:flex;align-items:center;gap:12px;margin:9px 0"><label style="width:74px;font-size:12.5px;color:var(--muted)">Sharpen</label><input type="range" min="0" max="100" value="25" data-f="shp" onInput="{{ onSlider }}" style="flex:1;accent-color:var(--accent);height:3px"><span data-vfor style="width:30px;text-align:right;font:400 12px 'IBM Plex Mono',monospace;color:var(--faint)">25</span></div>
+                </div>
+              </div>
+              <div style="margin-top:auto;padding-top:6px;display:flex;justify-content:flex-end"><button onClick="{{ nav4 }}" style="font:600 13px 'IBM Plex Sans';padding:10px 18px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 6px 16px -4px var(--accent-bdr)">Which book? →</button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 4 — BOOK -->
+        <div data-v="4" style="display:none;flex-direction:column;min-height:544px">
+          <h2 style="font-family:'IBM Plex Serif',serif;font-size:22px;margin:0 0 6px;font-weight:600;letter-spacing:-.01em">Which book is this?</h2>
+          <p style="font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 18px;max-width:560px">Pick from your Goodreads <i>read</i> shelf. Green = already digitized.</p>
+          <div style="max-width:470px">
+            <input placeholder="Search read shelf · 17 books, 4 digitized" style="width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--bdr);border-radius:9px;padding:10px 13px;font:400 13px 'IBM Plex Sans';color:var(--ink);margin-bottom:10px">
+            <div ref="{{ setBookList }}" onClick="{{ onBookClick }}" style="border:1px solid var(--bdr-sub);border-radius:11px;overflow:hidden">
+              <div class="bk" data-done style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid var(--bdr-sub);cursor:pointer;color:var(--muted)"><span class="mk" style="width:19px;height:19px;border-radius:999px;border:1px solid rgba(47,158,99,.5);display:grid;place-items:center;font:600 10px 'IBM Plex Mono';color:var(--ok);flex:0 0 auto">✓</span>Demon Copperhead<span style="font:400 11px 'IBM Plex Mono';margin-left:auto;color:var(--ok)">spine ✓</span></div>
+              <div class="bk" data-done style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid var(--bdr-sub);cursor:pointer;color:var(--muted)"><span class="mk" style="width:19px;height:19px;border-radius:999px;border:1px solid rgba(47,158,99,.5);display:grid;place-items:center;font:600 10px 'IBM Plex Mono';color:var(--ok);flex:0 0 auto">✓</span>Small Things Like These<span style="font:400 11px 'IBM Plex Mono';margin-left:auto;color:var(--ok)">spine ✓</span></div>
+              <div class="bk" data-done style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid var(--bdr-sub);cursor:pointer;color:var(--muted)"><span class="mk" style="width:19px;height:19px;border-radius:999px;border:1px solid rgba(47,158,99,.5);display:grid;place-items:center;font:600 10px 'IBM Plex Mono';color:var(--ok);flex:0 0 auto">✓</span>2666<span style="font:400 11px 'IBM Plex Mono';margin-left:auto;color:var(--ok)">spine ✓</span></div>
+              <div class="bk sel" data-title="The Humans" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid var(--bdr-sub);cursor:pointer;background:var(--accent-bg)"><span class="mk" style="width:19px;height:19px;border-radius:999px;background:var(--accent);border:1px solid var(--accent);display:grid;place-items:center;font:600 10px 'IBM Plex Mono';color:#fff;flex:0 0 auto">●</span>The Humans<span style="font:400 11px 'IBM Plex Mono';margin-left:auto;color:var(--accent-ink)">adding now →</span></div>
+              <div class="bk" data-title="Just Mercy" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid var(--bdr-sub);cursor:pointer"><span class="mk" style="width:19px;height:19px;border-radius:999px;border:1px solid var(--bdr);flex:0 0 auto"></span>Just Mercy<span style="font:400 11px 'IBM Plex Mono';margin-left:auto;color:var(--faint)">needs spine</span></div>
+              <div class="bk" data-title="East of Eden" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid var(--bdr-sub);cursor:pointer"><span class="mk" style="width:19px;height:19px;border-radius:999px;border:1px solid var(--bdr);flex:0 0 auto"></span>East of Eden<span style="font:400 11px 'IBM Plex Mono';margin-left:auto;color:var(--faint)">needs spine</span></div>
+              <div class="bk" data-title="White Teeth" style="display:flex;align-items:center;gap:11px;padding:11px 13px;border-bottom:1px solid var(--bdr-sub);cursor:pointer"><span class="mk" style="width:19px;height:19px;border-radius:999px;border:1px solid var(--bdr);flex:0 0 auto"></span>White Teeth<span style="font:400 11px 'IBM Plex Mono';margin-left:auto;color:var(--faint)">needs spine</span></div>
+              <div data-add style="display:flex;align-items:center;gap:11px;padding:11px 13px;cursor:pointer;color:var(--accent-ink)"><span style="width:19px;height:19px;border-radius:999px;border:1px solid var(--accent);display:grid;place-items:center;font:600 12px 'IBM Plex Mono';color:var(--accent);flex:0 0 auto">+</span>Add a book<span style="font:400 11px 'IBM Plex Mono';margin-left:auto;color:var(--faint)">manual</span></div>
+            </div>
+            <div ref="{{ setAddForm }}" style="display:none;margin-top:12px;background:var(--panel2);border:1px solid var(--bdr-sub);border-radius:12px;padding:14px">
+              <b style="font-size:12px">Add a book</b>
+              <div style="display:flex;gap:10px;margin-top:10px">
+                <input ref="{{ setNewTitle }}" onInput="{{ onNewTitle }}" placeholder="Title" value="Piranesi" style="flex:1;min-width:0;background:var(--panel);border:1px solid var(--bdr);border-radius:9px;padding:9px 12px;font:400 13px 'IBM Plex Sans';color:var(--ink)">
+                <input placeholder="Author" value="Susanna Clarke" style="flex:1;min-width:0;background:var(--panel);border:1px solid var(--bdr);border-radius:9px;padding:9px 12px;font:400 13px 'IBM Plex Sans';color:var(--ink)">
+              </div>
+            </div>
+            <div style="font:400 12px 'IBM Plex Mono',monospace;color:var(--muted);margin-top:12px">saves as <b style="color:var(--ink)"><span ref="{{ setSlugOut }}">the-humans</span>-<span ref="{{ setSlugFace }}">spine</span>.png</b></div>
+          </div>
+          <div style="margin-top:auto;padding-top:20px;display:flex;justify-content:flex-end"><button onClick="{{ nav5 }}" style="font:600 13px 'IBM Plex Sans';padding:10px 18px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 6px 16px -4px var(--accent-bdr)">Export →</button></div>
+        </div>
+
+        <!-- VIEW 5 — EXPORT -->
+        <div data-v="5" style="display:none;flex-direction:column;min-height:544px">
+          <h2 ref="{{ setExpH }}" style="font-family:'IBM Plex Serif',serif;font-size:22px;margin:0 0 24px;font-weight:600;letter-spacing:-.01em">Export the pair</h2>
+          <div style="display:flex;gap:26px;flex:1;align-items:flex-start">
+            <div ref="{{ setExpCover }}" style="text-align:center">
+              <div style="width:154px;height:236px;border-radius:6px;overflow:hidden;background:linear-gradient(150deg,#0f2f4a,#1a5175);box-shadow:0 12px 30px -8px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;box-sizing:border-box">
+                <div style="color:#eaf3fb;font-family:'IBM Plex Serif',serif;font-weight:600;font-size:26px;line-height:1.1;text-align:center">The<br>Humans</div>
+                <div style="color:#9fc4dd;font:500 10px 'IBM Plex Sans';letter-spacing:.16em">MATT HAIG</div>
+              </div>
+              <div style="font:400 11.5px 'IBM Plex Mono',monospace;color:var(--muted);margin-top:10px">the-humans-<b style="color:var(--ink)">cover</b>.png</div>
+            </div>
+            <div ref="{{ setExpSpine }}" style="text-align:center">
+              <div style="width:48px;height:236px;border-radius:3px;overflow:hidden;background:linear-gradient(100deg,#0f2f4a,#164a6b 55%,#0f2f4a);box-shadow:0 12px 30px -8px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0;margin:0 auto">
+                <div style="writing-mode:vertical-rl;transform:rotate(180deg);color:#eaf3fb;font-family:'IBM Plex Serif',serif;font-weight:600;font-size:13px;letter-spacing:.03em;margin-top:6px">THE HUMANS</div>
+                <div style="writing-mode:vertical-rl;transform:rotate(180deg);color:#9fc4dd;font:500 8px 'IBM Plex Sans';letter-spacing:.15em">MATT HAIG</div>
+                <div style="width:11px;height:11px;border-radius:2px;background:#eaf3fb;opacity:.85"></div>
+              </div>
+              <div style="font:400 11.5px 'IBM Plex Mono',monospace;color:var(--muted);margin-top:10px">…-<b style="color:var(--ink)">spine</b>.png</div>
+            </div>
+            <div style="flex:1;max-width:300px">
+              <button ref="{{ setExpBtn }}" onClick="{{ saved }}" style="width:100%;box-sizing:border-box;font:600 14px 'IBM Plex Sans';padding:13px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 8px 20px -6px var(--accent-bdr)">Export pair</button>
+              <div ref="{{ setExpAlt }}" style="display:flex;gap:8px;margin-top:10px">
+                <button style="flex:1;font:500 12px 'IBM Plex Sans';padding:8px;border-radius:8px;border:1px solid var(--bdr);background:transparent;color:var(--muted);cursor:pointer">Spine only</button>
+                <button style="flex:1;font:500 12px 'IBM Plex Sans';padding:8px;border-radius:8px;border:1px solid var(--bdr);background:transparent;color:var(--muted);cursor:pointer">Cover only</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:16px;font:400 12px 'IBM Plex Mono',monospace;color:var(--muted)"><button style="font:500 12px 'IBM Plex Sans';padding:7px 11px;border-radius:8px;border:1px solid var(--bdr);background:transparent;color:var(--muted);cursor:pointer">Set folder…</button> ./export/</div>
+              <div ref="{{ setSavedChip }}" style="display:none;margin-top:18px"><span style="display:inline-flex;align-items:center;gap:6px;font:600 11px 'IBM Plex Mono',monospace;padding:6px 11px;border-radius:999px;color:var(--ok);border:1px solid rgba(47,158,99,.4);background:var(--ok-bg);animation:pop .45s ease">✓ Saved · 5 / 17 digitized</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1200,&quot;height&quot;:720},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Look&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;comfortable&quot;,&quot;compact&quot;],&quot;default&quot;:&quot;comfortable&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Look&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:[&quot;#3f6ad4&quot;,&quot;#b0592f&quot;,&quot;#3f8a5c&quot;,&quot;#6b4fb0&quot;,&quot;#1f1e1b&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Look&quot;}}">
+class Component extends DCLogic {
+  step = 1; reached = 1; mode = 'spine'; warm = true; showBefore = false; hasCover = false;
+  fx = { bri: 0, con: 12, sat: 18 };
+
+  themes = {
+    light: { '--bg':'#ece8df','--panel':'#faf8f3','--panel2':'#f1ede4','--bdr':'rgba(30,27,22,.15)','--bdr-sub':'rgba(30,27,22,.08)','--ink':'#211e18','--muted':'rgba(33,30,24,.56)','--faint':'rgba(33,30,24,.34)', icon:'◐' },
+    dark: { '--bg':'#131318','--panel':'#1b1c22','--panel2':'#212228','--bdr':'rgba(255,255,255,.11)','--bdr-sub':'rgba(255,255,255,.06)','--ink':'#ecedee','--muted':'rgba(255,255,255,.5)','--faint':'rgba(255,255,255,.3)', icon:'◑' }
+  };
+
+  componentDidMount() { this.applyProps(); }
+  componentDidUpdate() { this.applyProps(); }
+
+  applyProps() {
+    if (!this.root) return;
+    const name = this.themeOverride || this.props.theme || 'light';
+    const t = this.themes[name] || this.themes.light;
+    for (const k in t) if (k[0] === '-') this.root.style.setProperty(k, t[k]);
+    if (this.themeIcon) this.themeIcon.textContent = t.icon;
+    const raw = this.props.accent;
+    const ac = (Array.isArray(raw) ? raw[0] : raw) || '#3f6ad4';
+    this.root.style.setProperty('--accent', ac);
+    this.root.style.setProperty('--accent-ink', name === 'dark' ? this.lighten(ac) : ac);
+    this.root.style.setProperty('--accent-bg', this.hexA(ac, .1));
+    this.root.style.setProperty('--accent-bdr', this.hexA(ac, .42));
+    const compact = (this.props.density || 'comfortable') === 'compact';
+    this.root.style.setProperty('--px', compact ? '20px' : '30px');
+    this.root.style.setProperty('--py', compact ? '18px' : '28px');
+    this.root.style.setProperty('--cpad', compact ? '12px' : '15px');
+  }
+  hexA(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+  }
+  lighten(hex) {
+    const n = parseInt(hex.slice(1), 16); let r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+    r=Math.round(r+(255-r)*.42); g=Math.round(g+(255-g)*.42); b=Math.round(b+(255-b)*.42);
+    return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+  }
+
+  qa(sel) { return this.root ? [...this.root.querySelectorAll(sel)] : []; }
+
+  doneSub(s){ return ({1:this.mode==='spine'?'the-humans.jpg':'cover.jpg',2:this.mode+' flattened',3:'balanced'+(this.mode==='spine'?' + matched':''),4:'The Humans'})[s]||''; }
+  activeSub(s){ return ({1:'a '+this.mode+' photo',2:'map 4 corners',3:'balance + enhance',4:'pick from shelf',5:'save the pair'})[s]||''; }
+
+  go(n) {
+    this.step = n; this.reached = Math.max(this.reached, n);
+    this.qa('[data-v]').forEach(v => {
+      const on = +v.dataset.v === n;
+      v.style.display = on ? 'flex' : 'none';
+      if (on) { v.style.animation = 'none'; void v.offsetWidth; v.style.animation = 'fadeUp .34s cubic-bezier(.32,.72,0,1)'; }
+    });
+    if (n === 5) this.updateExport();
+    this.qa('[data-step]').forEach(el => {
+      const s = +el.dataset.step, num = el.querySelector('[data-num]'), t = el.querySelector('[data-t]');
+      el.style.background='transparent'; el.style.opacity='1'; el.style.cursor = s<=this.reached ? 'pointer':'default';
+      num.style.background='transparent'; num.style.borderColor='var(--bdr)'; num.style.color='var(--ink)';
+      t.style.color='var(--ink)'; t.style.fontWeight='600';
+      if (s === n) {
+        el.style.background='var(--accent-bg)';
+        num.style.background='var(--accent)'; num.style.borderColor='var(--accent)'; num.style.color='#fff';
+        t.style.color='var(--accent-ink)'; num.textContent = s;
+      } else if (s < this.reached) {
+        num.style.borderColor='var(--ok)'; num.style.color='var(--ok)'; num.textContent='✓';
+        t.style.color='var(--muted)'; t.style.fontWeight='500';
+      } else {
+        el.style.opacity='.42'; num.textContent = s;
+        num.style.color='var(--faint)';
+      }
+    });
+  }
+
+  setMode(m) {
+    this.mode = m;
+    this.qa('[data-seg]').forEach(el => {
+      const on = el.dataset.seg === m;
+      el.style.background = on ? 'var(--accent)' : 'transparent';
+      el.style.color = on ? '#fff' : 'var(--muted)';
+      el.style.fontWeight = on ? '500' : '400';
+    });
+    if (this.loadH) this.loadH.textContent = `Load a photo of the ${m}`;
+    if (this.dropText) this.dropText.textContent = `Drop a ${m} photo, or click to choose`;
+    if (this.alignH) this.alignH.textContent = `Straighten the ${m}`;
+    if (this.exLabel) this.exLabel.textContent = `Flattened ${m}`;
+    if (this.exFile) this.exFile.textContent = `…-${m}.png`;
+    if (this.matchCard) this.matchCard.style.display = m === 'spine' ? '' : 'none';
+    if (this.correctLede) this.correctLede.textContent = m === 'spine'
+      ? "White balance first, then fine-tune. Match to cover if you like."
+      : "White balance first, then fine-tune.";
+    if (this.slugFace) this.slugFace.textContent = m;
+    this.updateExport();
+  }
+
+  updateExport() {
+    const pair = this.mode === 'spine' && this.hasCover;
+    const coverOnly = this.mode === 'cover';
+    if (this.expSpine) this.expSpine.style.display = this.mode === 'spine' ? '' : 'none';
+    if (this.expCover) this.expCover.style.display = (pair || coverOnly) ? '' : 'none';
+    if (this.expBtn) this.expBtn.textContent = pair ? 'Export pair' : (coverOnly ? 'Export cover' : 'Export spine');
+    if (this.expH) this.expH.textContent = pair ? 'Export the pair' : (coverOnly ? 'Export the cover' : 'Export the spine');
+    if (this.expAlt) this.expAlt.style.display = pair ? 'flex' : 'none';
+  }
+
+  paint() {
+    if (!this.result) return;
+    const wb = this.showBefore ? 'sepia(.30) hue-rotate(-12deg) saturate(1.1)'
+             : (this.warm ? 'sepia(.16) hue-rotate(-7deg) saturate(1.04)' : '');
+    const b = 1 + this.fx.bri/100, c = 1 + this.fx.con/100, s = this.showBefore ? 1 : 1 + this.fx.sat/100;
+    this.result.style.filter = `${wb} brightness(${b}) contrast(${c}) saturate(${s})`;
+  }
+
+  slug(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+
+  renderVals() {
+    const R = (k) => (el) => { this[k] = el; };
+    return {
+      setRoot: el => { this.root = el; if (el) { this.applyProps(); this.go(1); this.setMode('spine'); this.paint(); } },
+      setRail: R('rail'), setThemeIcon: R('themeIcon'), setExpH: R('expH'),
+      setLoadH: R('loadH'), setLoadLede: R('loadLede'), setDropText: R('dropText'),
+      setAlignH: R('alignH'), setExLabel: R('exLabel'), setExFile: R('exFile'),
+      setCorrectLede: R('correctLede'), setResult: el => { this.result = el; this.paint(); },
+      setMatchCard: R('matchCard'), setCoverDrop: R('coverDrop'), setCoverMatched: R('coverMatched'),
+      setWbHex: R('wbHex'), setWbBtn: R('wbBtn'), setWbSw: R('wbSw'),
+      setBookList: R('bookList'), setAddForm: R('addForm'), setNewTitle: R('newTitle'),
+      setSlugOut: R('slugOut'), setSlugFace: R('slugFace'),
+      setExpCover: R('expCover'), setExpSpine: R('expSpine'), setExpBtn: R('expBtn'),
+      setExpAlt: R('expAlt'), setSavedChip: R('savedChip'),
+
+      nav: e => { const el = e.target.closest('[data-step]'); if (!el) return; const s = +el.dataset.step; if (s <= this.reached) this.go(s); },
+      nav1: () => this.go(1), nav2: () => this.go(2), nav3: () => this.go(3), nav4: () => this.go(4), nav5: () => this.go(5),
+      modeSpine: () => this.setMode('spine'), modeCover: () => this.setMode('cover'),
+
+      beforeOn: e => { this.showBefore = true; this.toggleBA(e); this.paint(); },
+      beforeOff: e => { this.showBefore = false; this.toggleBA(e); this.paint(); },
+
+      eyedrop: () => {
+        this.warm = false;
+        if (this.wbBtn) { this.wbBtn.textContent = '✓ White set'; this.wbBtn.style.borderColor = 'var(--ok)'; this.wbBtn.style.color = 'var(--ok)'; }
+        if (this.wbSw) this.wbSw.style.background = '#f4f1ea';
+        if (this.wbHex) this.wbHex.textContent = '#f0ece3';
+        this.paint();
+      },
+      autoLevels: () => {
+        this.fx.con = 34; this.fx.sat = 26;
+        this.qa('input[data-f="con"]').forEach(r => { r.value = 34; r.parentElement.querySelector('[data-vfor]').textContent = 34; });
+        this.qa('input[data-f="sat"]').forEach(r => { r.value = 26; r.parentElement.querySelector('[data-vfor]').textContent = 26; });
+        this.paint();
+      },
+      matchCover: () => {
+        this.hasCover = true;
+        if (this.coverDrop) this.coverDrop.style.display = 'none';
+        if (this.coverMatched) this.coverMatched.style.display = 'block';
+        this.updateExport();
+      },
+      onSlider: e => {
+        const r = e.target, v = r.parentElement.querySelector('[data-vfor]');
+        if (v) v.textContent = r.value;
+        if (r.dataset.f in this.fx) this.fx[r.dataset.f] = +r.value;
+        this.paint();
+      },
+
+      onBookClick: e => {
+        if (e.target.closest('[data-add]')) {
+          if (this.addForm) this.addForm.style.display = 'block';
+          this.qa('.bk').forEach(b => this.deselect(b));
+          if (this.newTitle) this.updateSlug(this.newTitle.value);
+          return;
+        }
+        const bk = e.target.closest('.bk[data-title]');
+        if (!bk) return;
+        if (this.addForm) this.addForm.style.display = 'none';
+        this.qa('.bk').forEach(b => this.deselect(b));
+        bk.style.background = 'var(--accent-bg)';
+        const mk = bk.querySelector('.mk');
+        if (mk) { mk.style.background = 'var(--accent)'; mk.style.borderColor = 'var(--accent)'; mk.style.color = '#fff'; mk.textContent = '●'; }
+        this.updateSlug(bk.dataset.title);
+      },
+      onNewTitle: e => this.updateSlug(e.target.value),
+      saved: () => { if (this.savedChip) this.savedChip.style.display = 'block'; },
+      toggleTheme: () => {
+        const cur = this.themeOverride || this.props.theme || 'light';
+        this.themeOverride = cur === 'light' ? 'dark' : 'light';
+        this.applyProps();
+      }
+    };
+  }
+
+  toggleBA(e) {
+    this.qa('[data-ba]').forEach(el => {
+      const on = el === e.target;
+      el.style.background = on ? 'var(--panel2)' : 'transparent';
+      el.style.color = on ? 'var(--ink)' : 'var(--muted)';
+    });
+  }
+  deselect(b) {
+    b.style.background = 'transparent';
+    const mk = b.querySelector('.mk');
+    if (mk && !b.hasAttribute('data-done')) { mk.style.background = 'transparent'; mk.style.borderColor = 'var(--bdr)'; mk.style.color = 'var(--faint)'; mk.textContent = ''; }
+  }
+  updateSlug(title) {
+    if (this.slugOut) this.slugOut.textContent = this.slug(title) || 'new-book';
+  }
+}
+</script>
+</body>
+</html>
