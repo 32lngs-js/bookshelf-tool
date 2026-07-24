@@ -118,7 +118,8 @@
 
   /* align: source stage + handles + loupe */
   .stage{position:relative;display:inline-block;line-height:0}
-  .stage canvas{display:block;background:var(--frame)}
+  .stage canvas{display:block}
+  #src{background:var(--frame)}
   .srcgrid{position:absolute;top:0;left:0;pointer-events:none;background:transparent}
   .handle{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;
           box-shadow:0 0 0 2px rgba(0,0,0,.4);transform:translate(-50%,-50%);cursor:grab;z-index:5;touch-action:none;transition:var(--e-tf)}
@@ -257,7 +258,6 @@
         </div>
 
         <div class="cta">
-          <button class="btn ghost" onclick="go(1)">Re-load</button>
           <button class="btn" onclick="go(3)">Correct colour →</button>
         </div>
       </div>
