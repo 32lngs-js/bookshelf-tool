@@ -210,7 +210,6 @@
         <div class="vhead">
           <div>
             <h2 class="title" id="loadH">Load a photo of the spine</h2>
-            <p class="lede" id="loadLede">Photograph the face straight on, drop it here, then straighten and colour-correct. Nothing leaves your browser.</p>
           </div>
           <div class="seg" id="modeSeg">
             <span class="on" data-seg="spine">Spine</span>
@@ -220,7 +219,6 @@
         <div class="dropzone" id="dropzone">
           <div style="text-align:center;padding:30px">
             <div class="dz-icon">↧</div>
-            <div id="dropText" style="margin-top:16px;font-size:14px;font-weight:500">Drop a spine photo, or click to choose</div>
             <div style="margin-top:18px"><span style="display:inline-block;font:600 12.5px system-ui;padding:9px 16px;border-radius:var(--radius);background:var(--accent);color:#fff">Choose a file</span></div>
           </div>
         </div>
@@ -231,7 +229,7 @@
         <div class="vhead">
           <div>
             <h2 class="title" id="alignH">Straighten the spine</h2>
-            <p class="lede">Drag <b>TL → TR → BR → BL</b> onto the corners. Click a handle, then arrow keys nudge 1px (Shift = 10px). <span class="link" onclick="go(3)">Already flat? Skip →</span></p>
+            <p class="lede">Arrow keys nudge 1px, Shift 10px. <span class="link" onclick="go(3)">Already flat? Skip →</span></p>
           </div>
           <div class="seg plain" id="gridSeg"><span class="on" data-grid="on">Grid</span><span data-grid="off">Off</span></div>
         </div>
@@ -249,24 +247,12 @@
                 <div class="handle" data-i="3" data-l="BL"><i class="dot"></i></div>
               </div>
             </div>
-            <div class="levels" id="levels">
-              <span class="chip" id="lvT">Top</span>
-              <span class="chip" id="lvR">Right</span>
-              <span class="chip" id="lvB">Bottom</span>
-              <span class="chip" id="lvL">Left</span>
-              <span style="color:var(--faint);font-size:12px;margin-left:4px">edges lock green when level</span>
-            </div>
           </div>
           <!-- RESULT PREVIEW -->
           <div style="flex:0 0 230px;display:flex;flex-direction:column">
-            <div class="between" style="margin-bottom:8px">
-              <span class="exlabel" id="exLabel">Flattened spine</span>
-              <span class="badge"><span class="livedot"></span>this exports</span>
-            </div>
             <div class="frame accent" style="flex:1;min-height:410px;padding:14px">
               <canvas id="prevCanvas" class="resultCanvas"></canvas>
             </div>
-            <div class="foot" style="margin-top:8px;text-align:center">saves as <b id="prevFile">…-spine.png</b></div>
           </div>
         </div>
 
@@ -281,7 +267,6 @@
         <div class="vhead">
           <div>
             <h2 class="title">Correct the colour</h2>
-            <p class="lede" id="correctLede">White balance first, then fine-tune. Match to cover if you like.</p>
           </div>
           <div class="seg plain" id="baSeg"><span data-ba="before">Before</span><span class="on" data-ba="after">After</span></div>
         </div>
@@ -294,13 +279,12 @@
           <div style="flex:1;display:flex;flex-direction:column;gap:12px;min-width:0">
             <!-- match to cover (spine mode only) -->
             <div class="card2" id="matchCard">
-              <div style="font-size:12px;font-weight:600;margin-bottom:8px">Match to cover <span style="color:var(--faint);font-weight:400">· optional, becomes your cover asset</span></div>
+              <div style="font-size:12px;font-weight:600;margin-bottom:8px">Match to cover</div>
               <div class="drop" id="coverDrop">Drop the cover to match its tone →</div>
               <div id="coverMatched" style="display:none">
                 <div style="display:flex;align-items:center;gap:11px">
                   <canvas id="coverMini" width="34" height="50" style="border-radius:4px;border:1px solid var(--bdr);flex:0 0 auto"></canvas>
                   <span class="savedchip" style="animation:none">matched ✓</span>
-                  <span class="foot">cover ready</span>
                 </div>
                 <div class="sld" style="margin-top:12px"><label>Match</label><input type="range" min="0" max="100" value="80" data-f="match"><span class="v">80</span></div>
               </div>
@@ -330,8 +314,7 @@
 
       <!-- VIEW 4 — BOOK -->
       <div class="view" data-v="4">
-        <h2 class="title">Which book is this?</h2>
-        <p class="lede" style="margin-bottom:18px">Pick from your read shelf. Green = already digitized. This sets the export name.</p>
+        <h2 class="title" style="margin-bottom:18px">Which book is this?</h2>
         <div style="max-width:470px">
           <input class="search" id="bookSearch" placeholder="Search your shelf">
           <div class="booklist" id="bookList"><!-- populated from window.BOOKS --></div>
@@ -605,7 +588,7 @@ function drawSourceGrid(){
   updateLevels(levels);
 }
 function updateLevels(levels){
-  const set=(id,name,ok)=>{ const el=$(id); el.classList.toggle('ok', !!ok); el.textContent = name + (ok?' ✓':''); };
+  const set=(id,name,ok)=>{ const el=$(id); if(!el) return; el.classList.toggle('ok', !!ok); el.textContent = name + (ok?' ✓':''); };
   set('lvT','Top', levels && levels.T); set('lvR','Right', levels && levels.R);
   set('lvB','Bottom', levels && levels.B); set('lvL','Left', levels && levels.L);
 }
@@ -782,15 +765,9 @@ function setMode(m){
   mode=m;
   document.querySelectorAll('#modeSeg span').forEach(el=>el.classList.toggle('on', el.dataset.seg===m));
   $('loadH').textContent   = `Load a photo of the ${m}`;
-  $('dropText').textContent= `Drop a ${m} photo, or click to choose`;
   $('alignH').textContent  = `Straighten the ${m}`;
-  $('exLabel').textContent = `Flattened ${m}`;
-  $('prevFile').textContent= `…-${m}.png`;
   $('slugFace').textContent= m;
   $('matchCard').style.display = m==='spine' ? '' : 'none';   // match-to-cover only when prepping a SPINE
-  $('correctLede').textContent = m==='spine'
-    ? 'White balance first, then fine-tune. Match to cover if you like.'
-    : 'White balance first, then fine-tune this cover.';
   updateSlugOut(); updateExport();
 }
 document.querySelectorAll('#modeSeg span').forEach(el=>{ el.onclick=()=>setMode(el.dataset.seg); });
