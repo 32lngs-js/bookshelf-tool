@@ -9,21 +9,7 @@
      Design tokens — TypeSet's language: dark DEFAULT, one restrained blue
      accent (#0066ff), translucent surfaces, system-ui, 8px radius / pill chips.
      ========================================================================= */
-  :root{ /* DARK (default) */
-    --bg:#212121; --panel:#1b1c22; --panel2:rgba(255,255,255,.04);
-    --bdr:rgba(255,255,255,.1); --bdr-sub:rgba(255,255,255,.06);
-    --bg-hover:rgba(255,255,255,.1); --chip-bg:rgba(255,255,255,.07);
-    --ink:#e8e8ea; --muted:rgba(255,255,255,.5); --faint:rgba(255,255,255,.35);
-    --accent:#0066ff; --accent-bg:rgba(60,130,247,.13); --accent-bg-soft:rgba(60,130,247,.08);
-    --accent-bdr:rgba(60,130,247,.5); --accent-ink:#6ea0ff;
-    --ok:#4ade80; --ok-bg:rgba(34,197,94,.14); --ok-bdr:rgba(34,197,94,.45);
-    --frame:#0d0d10; --radius:8px;
-    --shadow:0 8px 24px rgba(0,0,0,.4);
-    --e-micro:background .15s, color .15s, border-color .15s;   /* snappy micro-feedback */
-    --e-tf:transform .18s cubic-bezier(.32,.72,0,1);            /* transforms */
-    --e-box:width .38s cubic-bezier(.4,0,.2,1), height .38s cubic-bezier(.4,0,.2,1); /* container size */
-  }
-  [data-theme="light"]{
+  :root{ /* LIGHT (default) */
     --bg:#fafaf9; --panel:#ffffff; --panel2:rgba(0,0,0,.03);
     --bdr:rgba(0,0,0,.1); --bdr-sub:rgba(0,0,0,.06);
     --bg-hover:rgba(0,0,0,.08); --chip-bg:rgba(0,0,0,.06);
@@ -33,6 +19,20 @@
     --ok:#22c55e; --ok-bg:rgba(34,197,94,.1); --ok-bdr:rgba(34,197,94,.4);
     --frame:#0d0d10; --radius:8px;
     --shadow:0 8px 24px rgba(0,0,0,.08);
+    --e-micro:background .15s, color .15s, border-color .15s;   /* snappy micro-feedback */
+    --e-tf:transform .18s cubic-bezier(.32,.72,0,1);            /* transforms */
+    --e-box:width .38s cubic-bezier(.4,0,.2,1), height .38s cubic-bezier(.4,0,.2,1); /* container size */
+  }
+  [data-theme="dark"]{
+    --bg:#212121; --panel:#1b1c22; --panel2:rgba(255,255,255,.04);
+    --bdr:rgba(255,255,255,.1); --bdr-sub:rgba(255,255,255,.06);
+    --bg-hover:rgba(255,255,255,.1); --chip-bg:rgba(255,255,255,.07);
+    --ink:#e8e8ea; --muted:rgba(255,255,255,.5); --faint:rgba(255,255,255,.35);
+    --accent:#0066ff; --accent-bg:rgba(60,130,247,.13); --accent-bg-soft:rgba(60,130,247,.08);
+    --accent-bdr:rgba(60,130,247,.5); --accent-ink:#6ea0ff;
+    --ok:#4ade80; --ok-bg:rgba(34,197,94,.14); --ok-bdr:rgba(34,197,94,.45);
+    --frame:#0d0d10; --radius:8px;
+    --shadow:0 8px 24px rgba(0,0,0,.4);
   }
 
   *{box-sizing:border-box}
@@ -190,7 +190,7 @@
   <!-- HEADER -->
   <div class="hdr">
     <span class="brand">Spine <span class="sl">/</span> Cover Prep</span>
-    <button class="themebtn" id="themeBtn" title="Toggle theme"><span id="themeIcon">◑</span></button>
+    <button class="themebtn" id="themeBtn" title="Toggle theme"><span id="themeIcon">◐</span></button>
   </div>
 
   <div class="body">
@@ -983,11 +983,11 @@ async function doExport(){
 }
 
 /* ======================= THEME ========================================= */
-// dark is the default (bare :root); the toggle flips to light and back
+// light is the default (bare :root); the toggle flips to dark and back
 $('themeBtn').onclick=()=>{
-  const light = document.documentElement.getAttribute('data-theme')==='light';
-  document.documentElement.setAttribute('data-theme', light ? 'dark' : 'light');
-  $('themeIcon').textContent = light ? '◑' : '◐';
+  const dark = document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  $('themeIcon').textContent = dark ? '◐' : '◑';
 };
 
 /* ======================= INIT ========================================== */
