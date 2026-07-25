@@ -949,7 +949,12 @@ async function saveBlob(name, blob){
       $('dirStatus').textContent=`saved ${name} → ${exportDir.name}/`; return;
     } catch(e){ /* fall through to a normal download */ }
   }
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=name; a.rel='noopener'; a.style.display='none';
+  document.body.appendChild(a);          // detached anchors get dropped, esp. the 2nd of a pair
+  a.click();
+  setTimeout(()=>{ a.remove(); URL.revokeObjectURL(url); }, 1500);
 }
 const dl=(canvas,name)=>new Promise((res)=>canvas.toBlob(async(b)=>{ await saveBlob(name,b); res(); },'image/png'));
 
