@@ -57,7 +57,7 @@
             cursor:pointer;font-size:13px;display:grid;place-items:center;padding:0;transition:var(--e-micro)}
   .themebtn:hover{background:var(--bg-hover);color:var(--ink)}
   .themebtn:active{transform:translateY(1px)}
-  .body{display:grid;grid-template-columns:224px 1fr;min-height:600px}
+  .body{display:grid;grid-template-columns:224px 1fr;min-height:500px}
 
   /* ---- rail ---- */
   .rail{border-right:1px solid var(--bdr-sub);padding:16px 12px;display:flex;flex-direction:column;gap:3px}
@@ -77,7 +77,7 @@
 
   /* ---- workspace + views ---- */
   .ws{padding:26px 28px;position:relative;min-width:0}
-  .view{display:none;flex-direction:column;min-height:544px}
+  .view{display:none;flex-direction:column;min-height:440px}
   .view.on{display:flex;animation:tsFade .38s cubic-bezier(.4,0,.2,1)}
   .vhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
   h2.title{font-size:15px;margin:0 0 5px;font-weight:600;letter-spacing:.01em}
@@ -114,9 +114,10 @@
   /* framed dark canvas boxes */
   .frame{border:1px solid var(--bdr-sub);border-radius:var(--radius);overflow:hidden;background:var(--frame);display:grid;place-items:center}
   .frame.accent{border-color:var(--accent-bdr)}
-  .frame.zoomwin{overflow:auto;display:flex;min-width:0;max-height:clamp(380px,60vh,600px)}
+  .frame.zoomwin{overflow:auto;display:flex;min-width:0;max-height:clamp(320px,54vh,560px)}
   .frame.zoomwin > *{margin:auto}   /* centre when it fits, start-align + scroll when zoomed past the frame (both axes) */
   .resultCanvas,.thumbCanvas{max-width:100%;max-height:100%;display:block}
+  #resultCanvas{max-height:clamp(320px,52vh,520px)}   /* keep a tall spine from stretching the Correct card past the viewport */
 
   /* align: source stage + handles + loupe */
   .stage{position:relative;display:inline-block;line-height:0}
