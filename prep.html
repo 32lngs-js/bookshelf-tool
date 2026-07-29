@@ -17,7 +17,7 @@
     --accent:#0066ff; --accent-bg:rgba(60,130,247,.1); --accent-bg-soft:rgba(60,130,247,.05);
     --accent-bdr:rgba(60,130,247,.45); --accent-ink:#0066ff;
     --ok:#22c55e; --ok-bg:rgba(34,197,94,.1); --ok-bdr:rgba(34,197,94,.4);
-    --frame:#0d0d10; --radius:8px;
+    --frame:#0d0d10; --preview:#edeef0; --radius:8px;
     --shadow:0 8px 24px rgba(0,0,0,.08);
     --e-micro:background .15s, color .15s, border-color .15s;   /* snappy micro-feedback */
     --e-tf:transform .18s cubic-bezier(.32,.72,0,1);            /* transforms */
@@ -113,6 +113,7 @@
 
   /* framed dark canvas boxes */
   .frame{border:1px solid var(--bdr-sub);border-radius:var(--radius);overflow:hidden;background:var(--frame);display:grid;place-items:center}
+  .frame.mat{background:var(--preview)}   /* light mat for finished-asset previews so dark spines/covers stay visible */
   .frame.accent{border-color:var(--accent-bdr)}
   .frame.zoomwin{overflow:auto;display:flex;min-width:0;min-height:0}
   .frame.zoomwin > *{margin:auto}   /* centre when it fits, start-align + scroll when zoomed past the frame (both axes) */
@@ -255,7 +256,7 @@
           </div>
           <!-- RESULT PREVIEW -->
           <div style="flex:0 0 230px;min-width:0;min-height:0;display:flex;flex-direction:column">
-            <div class="frame accent zoomwin" id="prevFrame" style="flex:1;min-height:0;padding:14px">
+            <div class="frame accent zoomwin mat" id="prevFrame" style="flex:1;min-height:0;padding:14px">
               <canvas id="prevCanvas" class="resultCanvas"></canvas>
             </div>
           </div>
@@ -276,7 +277,7 @@
         </div>
 
         <div style="display:flex;gap:20px;flex:1;min-height:0;align-items:stretch">
-          <div class="frame" style="flex:0 0 230px;min-height:0;padding:16px">
+          <div class="frame mat" style="flex:0 0 230px;min-height:0;padding:16px">
             <canvas id="resultCanvas" class="resultCanvas"></canvas>
           </div>
 
@@ -339,11 +340,11 @@
         <h2 class="title" id="expH" style="margin-bottom:24px">Export the spine</h2>
         <div style="display:flex;gap:26px;flex:1;align-items:flex-start">
           <div id="expCoverCol" style="text-align:center;display:none">
-            <div class="frame" style="width:166px;height:236px;display:flex;align-items:center;justify-content:center"><canvas id="thumbCover" class="thumbCanvas"></canvas></div>
+            <div class="frame mat" style="width:166px;height:236px;display:flex;align-items:center;justify-content:center"><canvas id="thumbCover" class="thumbCanvas"></canvas></div>
             <div class="foot" style="margin-top:10px"><span id="expCoverName">book</span>-<b>cover</b>.png</div>
           </div>
           <div id="expSpineCol" style="text-align:center">
-            <div class="frame" style="width:64px;height:236px;display:flex;align-items:center;justify-content:center"><canvas id="thumbSpine" class="thumbCanvas"></canvas></div>
+            <div class="frame mat" style="width:64px;height:236px;display:flex;align-items:center;justify-content:center"><canvas id="thumbSpine" class="thumbCanvas"></canvas></div>
             <div class="foot" style="margin-top:10px"><span id="expSpineName">book</span>-<b>spine</b>.png</div>
           </div>
           <div style="flex:1;max-width:300px">
