@@ -116,7 +116,8 @@
   .frame.accent{border-color:var(--accent-bdr)}
   .frame.zoomwin{overflow:auto;display:flex;min-width:0;min-height:0}
   .frame.zoomwin > *{margin:auto}   /* centre when it fits, start-align + scroll when zoomed past the frame (both axes) */
-  .resultCanvas,.thumbCanvas{max-width:100%;max-height:100%;display:block}
+  .resultCanvas{max-width:100%;max-height:100%;display:block}
+  .thumbCanvas{width:100%;height:100%;object-fit:contain;display:block}   /* fit the frame (full length), never crop */
   #resultCanvas{max-height:clamp(300px,62vh,880px)}   /* definite cap so the tall spine letterboxes (percentage 100% won't resolve against a flex-sized frame) */
 
   /* align: source stage + handles + loupe */
@@ -338,11 +339,11 @@
         <h2 class="title" id="expH" style="margin-bottom:24px">Export the spine</h2>
         <div style="display:flex;gap:26px;flex:1;align-items:flex-start">
           <div id="expCoverCol" style="text-align:center;display:none">
-            <div class="frame" style="width:154px;height:236px"><canvas id="thumbCover" class="thumbCanvas"></canvas></div>
+            <div class="frame" style="width:166px;height:236px;display:flex;align-items:center;justify-content:center"><canvas id="thumbCover" class="thumbCanvas"></canvas></div>
             <div class="foot" style="margin-top:10px"><span id="expCoverName">book</span>-<b>cover</b>.png</div>
           </div>
           <div id="expSpineCol" style="text-align:center">
-            <div class="frame" style="width:64px;height:236px"><canvas id="thumbSpine" class="thumbCanvas"></canvas></div>
+            <div class="frame" style="width:64px;height:236px;display:flex;align-items:center;justify-content:center"><canvas id="thumbSpine" class="thumbCanvas"></canvas></div>
             <div class="foot" style="margin-top:10px"><span id="expSpineName">book</span>-<b>spine</b>.png</div>
           </div>
           <div style="flex:1;max-width:300px">
